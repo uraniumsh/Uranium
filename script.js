@@ -254,20 +254,34 @@ async function handleLogout() {
     }
     location.reload(); 
 }
-
 function cargarUsuariosEnDashboard() {
     const tbody = document.getElementById('users-table');
     if(!tbody) return;
+    
     db.collection("usuarios").orderBy("lastActive", "desc").onSnapshot(snap => {
         tbody.innerHTML = '';
         snap.forEach(doc => {
             const u = doc.data();
-            if(u.id === "170125") return; 
-            tbody.innerHTML += `<tr><td>#${u.id}</td><td>$${(u.balance || 0).toLocaleString()}</td><td>
-            <button onclick="toggleBan('${u.id}', ${!u.banned})" style="background:${u.banned?'green':'red'}; color:white; border:none; padding:5px; cursor:pointer;">${u.banned?'DESBANEAR':'BANEAR'}</button></td></tr>`;
+            if(u.id === "170125") return; // Oculta al súper admin
+            
+            const isBanned = u.banned === true;
+            const date = u.lastActive ? new Date(u.lastActive).toLocaleString('es-CO', {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : 'Nunca';
+            const nombreMostrar = u.registered ? (u.name || u.username) : 'Invitado';
+            
+            tbody.innerHTML += `
+            <tr style="${isBanned ? 'opacity:0.5; background:#ff000020;' : ''}">
+                <td><strong>#${u.id}</strong><br>${nombreMostrar}<br><span style="font-size:9px;">Acceso: ${date}</span></td>
+                <td>$${(u.balance || 0).toLocaleString()}</td>
+                <td>
+                    ${isBanned 
+                    ? `<span style="color:red; font-weight:bold;">BANEADO</span><br><button onclick="toggleBan('${u.id}', false)" style="background:green; color:white; border:none; padding:5px; margin-top:5px; cursor:pointer; font-size:10px;">DESBANEAR</button>`
+                    : `<span style="color:green; font-weight:bold;">ACTIVO</span><br><button onclick="toggleBan('${u.id}', true)" style="background:red; color:white; border:none; padding:5px; margin-top:5px; cursor:pointer; font-size:10px;">BANEAR</button>`}
+                </td>
+            </tr>`;
         });
     });
 }
+
 
 async function toggleBan(id, status) {
     await db.collection("usuarios").doc(id).update({ banned: status });
