@@ -66,21 +66,22 @@ let botInterval;
 // 3. INICIALIZACIÓN Y PANTALLA DE BANEO
 // ==========================================
 async function initSession() {
-    // 1. Asegurar ID base (La cédula original del dispositivo)
+    // 1. Asegurar ID base
     let originalId = localStorage.getItem('original_uid');
     if (!originalId) {
         originalId = Math.floor(100000 + Math.random() * 900000).toString();
         localStorage.setItem('original_uid', originalId);
     }
-
-    // ¡AQUÍ ESTÁ LA SOLUCIÓN! Respetamos si guardaste un ID de Admin, si no, usamos el original
     myUserId = localStorage.getItem('u_id') || originalId;
     localStorage.setItem('u_id', myUserId);
 
-    // 2. Disparo inmediato de carga de productos para velocidad máxima
+    // ¡AQUÍ ESTÁ LA SOLUCIÓN! Leemos de la memoria si eres admin ANTES de pintar
+    isAdmin = localStorage.getItem('u_admin') === 'true';
+
+    // 2. Disparo inmediato de carga de productos
     escucharDatos(); 
 
-    // 3. Validar sesión sin bloquear la interfaz
+    // 3. Validar sesión con Firebase
     const userRef = db.collection("usuarios").doc(myUserId);
     const userDoc = await userRef.get();
     const rightNow = new Date().toISOString();
@@ -95,7 +96,6 @@ async function initSession() {
         currentUser = userData;
     } else {
         currentUser = userDoc.data();
-        // Control de Baneo (Inmunidad para el Super Admin)
         if(currentUser.banned === true && myUserId !== "170125") {
             document.body.innerHTML = `<div style="background:black; color:red; height:100vh; display:flex; align-items:center; justify-content:center; text-align:center;"><h1>🚫 CUENTA SUSPENDIDA</h1></div>`;
             return; 
@@ -103,8 +103,16 @@ async function initSession() {
         await userRef.update({ lastActive: rightNow });
     }
 
+    // Confirmamos rol y lo guardamos para la próxima vez
     isAdmin = currentUser.role === 'superadmin' || currentUser.role === 'admin';
-    if (isAdmin) activateAdminUI();
+    localStorage.setItem('u_admin', isAdmin); 
+
+    if (isAdmin) {
+        activateAdminUI();
+        // Obligamos a que redibuje la tienda para que aparezcan los botones ✏️ y 🗑️
+        if(categories.length > 0) renderAll(); else renderGrid(); 
+    }
+    
     updateProfileUI();
 }
 
