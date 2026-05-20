@@ -66,13 +66,15 @@ let botInterval;
 // 3. INICIALIZACIÓN Y PANTALLA DE BANEO
 // ==========================================
 async function initSession() {
-    // 1. Asegurar ID inmutable (El usuario mantiene su cédula para siempre)
+    // 1. Asegurar ID base (La cédula original del dispositivo)
     let originalId = localStorage.getItem('original_uid');
     if (!originalId) {
         originalId = Math.floor(100000 + Math.random() * 900000).toString();
         localStorage.setItem('original_uid', originalId);
     }
-    myUserId = originalId;
+
+    // ¡AQUÍ ESTÁ LA SOLUCIÓN! Respetamos si guardaste un ID de Admin, si no, usamos el original
+    myUserId = localStorage.getItem('u_id') || originalId;
     localStorage.setItem('u_id', myUserId);
 
     // 2. Disparo inmediato de carga de productos para velocidad máxima
@@ -105,6 +107,7 @@ async function initSession() {
     if (isAdmin) activateAdminUI();
     updateProfileUI();
 }
+
 
 // ==========================================
 // 4. ESCUCHADORES EN TIEMPO REAL (CON PRE-CARGA CACHÉ)
