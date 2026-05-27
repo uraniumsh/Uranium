@@ -122,7 +122,7 @@ body {
 .cart-wrapper { 
     position: relative; 
     font-size: 24px; 
-    cursor: pointer; 
+    cursor: pointer;
 }
 
 .cart-badge { 
@@ -252,6 +252,7 @@ body {
     transition: transform 0.2s, box-shadow 0.2s; 
     position: relative; 
     animation: sectionEntrance 0.3s ease-out forwards; 
+    border-radius: 2px;
 }
 
 .product-card:hover { 
