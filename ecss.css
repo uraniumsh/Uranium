@@ -252,7 +252,7 @@ body {
     transition: transform 0.2s, box-shadow 0.2s; 
     position: relative; 
     animation: sectionEntrance 0.3s ease-out forwards; 
-    border-radius: 2px;
+    border-radius: 3px !important;
 }
 
 .product-card:hover { 
@@ -371,15 +371,15 @@ body {
 }
 
 .btn-add-cart { 
-    background: var(--btn-bg); 
-    color: var(--btn-text); 
+    background: #EO115F; 
+    color: #FFF; 
     border: none; 
-    padding: 8px; 
-    font-size: 11px; 
+    padding: 0px; 
+    font-size: 12px; 
     font-weight: 900; 
     cursor: pointer; 
     margin-top: auto; 
-    width: 100%; 
+    width: 100%;
 }
 
 /* =========================================
@@ -392,6 +392,7 @@ body {
     background: var(--card-bg) !important;
     transition: transform 0.2s, box-shadow 0.2s;
     position: relative;
+    border-radius: 3px;
 }
 
 /* Efecto neo-brutalista en el hover del feed principal */
