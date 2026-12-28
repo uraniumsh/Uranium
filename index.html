@@ -317,6 +317,13 @@
       box-shadow: 0 3px 0 var(--dark);
     }
 
+    .btn-danger {
+      background: #FEE2E2;
+      color: #991B1B;
+      box-shadow: 0 3px 0 #7F1D1D;
+      border-color: #7F1D1D;
+    }
+
     .screen-top {
       display: flex;
       align-items: center;
@@ -575,18 +582,25 @@
       text-overflow: ellipsis;
     }
 
-    .logout-btn {
-      height: 40px;
-      padding: 0 14px;
-      border-radius: 8px;
+    .gear-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       border: 1.5px solid var(--dark);
       background: #FFFFFF;
       color: var(--dark);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      box-shadow: 0 2px 0 var(--dark);
+      flex-shrink: 0;
+      transition: transform 0.14s var(--ease), background 0.15s var(--ease);
+    }
+
+    .gear-btn:active {
+      transform: scale(0.94);
+      background: var(--surface-soft);
     }
 
     .balance-card {
@@ -695,6 +709,9 @@
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .vcard-banner-sub {
@@ -726,36 +743,86 @@
       color: var(--primary);
     }
 
-    /* VIRTUAL CARD VISUAL */
+    /* MEJORADA: VIRTUAL CARD VISUAL DÉBITO */
     .vcard-visual {
       background: var(--primary);
+      background-image: linear-gradient(135deg, #0F4C5C 0%, #082D38 100%);
       color: #FFFFFF;
       border: 1.5px solid var(--dark);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 22px 20px 18px;
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 4px 0 var(--dark);
+      box-shadow: 0 5px 0 var(--dark);
+    }
+
+    .vcard-visual::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 26px solid rgba(255, 255, 255, 0.05);
+      top: -60px;
+      right: -50px;
+      pointer-events: none;
     }
 
     .vcard-visual.frozen {
       background: #4A6670;
+      background-image: linear-gradient(135deg, #54707A 0%, #374D55 100%);
     }
 
     .vcard-visual-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .vcard-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vcard-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .vcard-chip {
+      width: 38px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #F3E5AB 0%, #C9A959 100%);
+      border: 1px solid rgba(8, 45, 56, 0.45);
+      position: relative;
+    }
+
+    .vcard-chip::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(8, 45, 56, 0.3);
+      border-radius: 3px;
     }
 
     .vcard-number {
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       font-variant-numeric: tabular-nums;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
     }
 
     .vcard-bottom {
@@ -763,6 +830,8 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 10px;
+      position: relative;
+      z-index: 1;
     }
 
     .vcard-meta-label {
@@ -771,13 +840,40 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 2px;
     }
 
     .vcard-meta-val {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       font-variant-numeric: tabular-nums;
+    }
+
+    .vcard-balance-bar {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .vcard-balance-bar span:first-child {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .vcard-balance-bar span:last-child {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
     }
 
     .card-panel {
@@ -814,6 +910,7 @@
       gap: 10px;
     }
 
+    /* BOTONES DE ACCIÓN CON ICONO VECTORIAL CENTRADO */
     .actions-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -824,16 +921,17 @@
     .action-card {
       background: #FFFFFF;
       border: 1.5px solid var(--dark);
-      border-radius: 12px;
-      padding: 16px 14px;
+      border-radius: 14px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       cursor: pointer;
       box-shadow: 0 3px 0 var(--dark);
       transition: transform 0.14s var(--ease), background 0.14s var(--ease);
-      text-align: left;
+      text-align: center;
     }
 
     .action-card:active {
@@ -841,32 +939,32 @@
       background: var(--surface-soft);
     }
 
-    .action-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+    .action-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       background: var(--surface-soft);
+      border: 1.5px solid var(--dark);
       color: var(--primary);
-      padding: 4px 8px;
-      border-radius: 5px;
-      border: 1px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .action-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--dark);
     }
 
     .action-desc {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10px;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .section-head {
@@ -1118,6 +1216,45 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
+    }
+
+    .settings-item {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--dark);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s var(--ease);
+    }
+
+    .settings-item:active {
+      background: var(--surface-soft);
+    }
+
+    .settings-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .settings-item-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+
+    .settings-item-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .progress-track {
@@ -1379,7 +1516,7 @@
       </div>
 
       <div class="auth-content">
-        <h2 class="auth-title">REVISA TU CORREO</h2>
+        <h2 class="auth-title" id="otp-screen-title">REVISA TU CORREO</h2>
         <p class="auth-subtitle" id="otp-email-label" style="text-transform:none;">nombre@correo.com</p>
 
         <div class="info-box">
@@ -1411,7 +1548,7 @@
           <span class="input-error" id="otp-error">CÓDIGO INCORRECTO.</span>
 
           <button type="submit" class="btn btn-primary" id="btn-verify-otp">
-            VERIFICAR E INGRESAR
+            VERIFICAR Y CONTINUAR
           </button>
 
           <button type="button" class="btn btn-secondary" id="btn-resend-otp" disabled>
@@ -1437,7 +1574,13 @@
             <span class="user-name" id="dash-user-name">USUARIO</span>
           </div>
         </div>
-        <button class="logout-btn" id="btn-logout">SALIR</button>
+        <!-- TUERQUITA DE AJUSTES EN ESQUINA SUPERIOR DERECHA -->
+        <button class="gear-btn" id="btn-open-settings" aria-label="Ajustes">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
       </header>
 
       <div class="balance-card">
@@ -1458,33 +1601,65 @@
         </div>
       </div>
 
-      <!-- TARJETA VIRTUAL BANNER (Abre apartado propio) -->
+      <!-- TARJETA VIRTUAL BANNER -->
       <div class="vcard-banner" id="btn-open-card-screen">
         <div class="vcard-banner-left">
-          <span class="vcard-banner-title">TARJETA VIRTUAL</span>
+          <span class="vcard-banner-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            TARJETA VIRTUAL DÉBITO
+          </span>
           <span class="vcard-banner-sub" id="vcard-banner-last4">DESACTIVADA · TOCA PARA ACTIVAR</span>
         </div>
         <span class="vcard-status-pill inactive" id="vcard-banner-status">SIN ACTIVAR</span>
       </div>
 
+      <!-- BOTONES DE ACCIÓN CON ICONOS SVG CENTRADOS -->
       <div class="actions-grid">
         <button class="action-card" data-modal="modal-send">
-          <span class="action-tag">ENVÍO</span>
+          <div class="action-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </div>
           <span class="action-title">ENVIAR</span>
           <span class="action-desc">A OTRO CELULAR</span>
         </button>
+
         <button class="action-card" data-modal="modal-withdraw">
-          <span class="action-tag">CAJERO</span>
+          <div class="action-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <path d="M6 12h.01M18 12h.01"></path>
+            </svg>
+          </div>
           <span class="action-title">RETIRAR</span>
           <span class="action-desc">CÓDIGO TEMPORAL</span>
         </button>
+
         <button class="action-card" data-modal="modal-colchon">
-          <span class="action-tag">AHORRO</span>
+          <div class="action-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
           <span class="action-title">COLCHÓN</span>
           <span class="action-desc">CON CANDADO</span>
         </button>
+
         <button class="action-card" data-modal="modal-alcancia">
-          <span class="action-tag">META</span>
+          <div class="action-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
           <span class="action-title">ALCANCÍA</span>
           <span class="action-desc">TUS METAS</span>
         </button>
@@ -1509,7 +1684,7 @@
         <div class="screen-top-spacer"></div>
       </div>
 
-      <!-- ESTADO 1: SIN ACTIVAR (Formulario real de emisión) -->
+      <!-- ESTADO 1: SIN ACTIVAR -->
       <div id="card-inactive-view">
         <div class="info-box">
           <div class="info-box-label">EMISIÓN DE TARJETA DÉBITO DIGITAL</div>
@@ -1572,18 +1747,32 @@
         </form>
       </div>
 
-      <!-- ESTADO 2: ACTIVA -->
+      <!-- ESTADO 2: ACTIVA (Diseño mejorado, sin "Simular compra", vinculada al Saldo Disponible) -->
       <div id="card-active-view" style="display:none;">
         <div class="vcard-visual" id="vcard-visual">
           <div class="vcard-visual-top">
-            <span style="font-weight:800; letter-spacing:0.06em; font-size:15px;">LUKA DÉBITO</span>
+            <div class="vcard-brand-group">
+              <span style="font-weight:800; letter-spacing:0.08em; font-size:17px;">LUKA</span>
+              <span style="font-size:10px; font-weight:800; letter-spacing:0.08em; padding:3px 7px; border-radius:4px; background:rgba(255,255,255,0.16);">DÉBITO</span>
+            </div>
             <span class="vcard-status-pill" id="vcard-modal-status">ACTIVA</span>
           </div>
+
+          <div class="vcard-chip-row">
+            <div class="vcard-chip"></div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.2" stroke-linecap="round">
+              <path d="M8.5 16.5a5 5 0 0 1 0-9"></path>
+              <path d="M12 19a9 9 0 0 1 0-14"></path>
+              <path d="M15.5 21.5a13 13 0 0 1 0-19"></path>
+            </svg>
+          </div>
+
           <div class="vcard-number" id="vcard-number">•••• •••• •••• 0000</div>
+
           <div class="vcard-bottom">
-            <div>
+            <div style="min-width:0; flex:1;">
               <div class="vcard-meta-label">TITULAR</div>
-              <div class="vcard-meta-val" id="vcard-holder">USUARIO</div>
+              <div class="vcard-meta-val" id="vcard-holder" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">USUARIO</div>
             </div>
             <div>
               <div class="vcard-meta-label">VENCE</div>
@@ -1594,32 +1783,126 @@
               <div class="vcard-meta-val" id="vcard-cvv">•••</div>
             </div>
           </div>
+
+          <div class="vcard-balance-bar">
+            <span>SALDO DISPONIBLE (SIN ALCANCÍA NI COLCHÓN)</span>
+            <span id="vcard-available-balance">$0.00</span>
+          </div>
         </div>
 
         <div class="grid-2" style="margin-bottom:16px;">
-          <button type="button" class="btn btn-secondary" id="btn-toggle-card-data" style="height:44px; font-size:12px;">VER DATOS</button>
-          <button type="button" class="btn btn-secondary" id="btn-copy-card" style="height:44px; font-size:12px;">COPIAR N°</button>
+          <button type="button" class="btn btn-secondary" id="btn-toggle-card-data" style="height:48px; font-size:12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span id="btn-toggle-card-text">VER DATOS</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-copy-card" style="height:48px; font-size:12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            COPIAR N°
+          </button>
         </div>
 
         <div class="lock-row">
           <div class="lock-text">
             <span class="lock-title" id="card-freeze-title">TARJETA ACTIVA</span>
-            <span class="lock-sub" id="card-freeze-sub">LISTA PARA COMPRAS EN LÍNEA</span>
+            <span class="lock-sub" id="card-freeze-sub">LISTA PARA USAR TU SALDO DISPONIBLE</span>
           </div>
           <button class="lock-btn" id="btn-toggle-freeze">CONGELAR</button>
-        </div>
-
-        <div class="card-panel">
-          <div class="field-label">SIMULAR COMPRA EN LÍNEA</div>
-          <form class="form-stack" id="form-card-pay">
-            <input id="card-pay-merchant" class="text-input" type="text" placeholder="EJ. AMAZON / RAPPI" style="height:48px; font-size:14px;" required />
-            <input id="card-pay-amount" class="text-input" type="number" step="0.01" min="0.01" placeholder="MONTO ($)" style="height:48px; font-size:14px;" required />
-            <button type="submit" class="btn btn-primary" style="height:48px; font-size:13px;">PAGAR CON TARJETA</button>
-          </form>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- MODAL: AJUSTES (Tuerquita) -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">AJUSTES</h3>
+        <button class="icon-btn" data-close="modal-settings">×</button>
+      </div>
+
+      <!-- Menú principal de ajustes -->
+      <div id="settings-menu" class="form-stack">
+        <button type="button" class="settings-item" id="btn-open-change-phone">
+          <div class="settings-item-left">
+            <div class="action-icon-circle" style="width:36px; height:36px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="settings-item-title">CAMBIAR TELÉFONO</div>
+              <div class="settings-item-sub" id="settings-current-phone">+57 300 000 0000</div>
+            </div>
+          </div>
+          <span style="font-weight:800; color:var(--muted);">›</span>
+        </button>
+
+        <button type="button" class="settings-item" id="btn-open-change-email">
+          <div class="settings-item-left">
+            <div class="action-icon-circle" style="width:36px; height:36px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div class="settings-item-title">CAMBIAR CORREO</div>
+              <div class="settings-item-sub" id="settings-current-email">nombre@correo.com</div>
+            </div>
+          </div>
+          <span style="font-weight:800; color:var(--muted);">›</span>
+        </button>
+
+        <button type="button" class="btn btn-danger" id="btn-logout" style="margin-top:6px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          CERRAR SESIÓN
+        </button>
+      </div>
+
+      <!-- Sub-vista: Cambiar teléfono -->
+      <form id="form-change-phone" class="form-stack" style="display:none;" novalidate>
+        <div class="info-box" style="margin-bottom:4px;">
+          <div class="info-box-label">VERIFICACIÓN POR CORREO</div>
+          <div style="font-size:12px; font-weight:700; color:var(--dark); text-transform:uppercase;">
+            ENVIAREMOS UN CÓDIGO DE 6 DÍGITOS A TU CORREO ACTUAL PARA CONFIRMAR EL CAMBIO.
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="new-phone-input">NUEVO NÚMERO DE CELULAR (10 DÍGITOS)</label>
+          <input id="new-phone-input" class="text-input" type="tel" inputmode="numeric" maxlength="10" placeholder="3009876543" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-submit-change-phone">ENVIAR CÓDIGO</button>
+        <button type="button" class="btn btn-secondary" id="btn-back-settings-1">VOLVER</button>
+      </form>
+
+      <!-- Sub-vista: Cambiar correo -->
+      <form id="form-change-email" class="form-stack" style="display:none;" novalidate>
+        <div class="info-box" style="margin-bottom:4px;">
+          <div class="info-box-label">VERIFICACIÓN DEL NUEVO CORREO</div>
+          <div style="font-size:12px; font-weight:700; color:var(--dark); text-transform:uppercase;">
+            ENVIAREMOS UN CÓDIGO DE 6 DÍGITOS AL NUEVO CORREO PARA VERIFICAR QUE ES TUYO.
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="new-email-input">NUEVO CORREO ELECTRÓNICO</label>
+          <input id="new-email-input" class="text-input" type="email" placeholder="nuevo@correo.com" style="text-transform:none;" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-submit-change-email">ENVIAR CÓDIGO</button>
+        <button type="button" class="btn btn-secondary" id="btn-back-settings-2">VOLVER</button>
+      </form>
+    </div>
+  </div>
 
   <!-- MODAL: ENVIAR -->
   <div class="modal-backdrop" id="modal-send">
@@ -1646,7 +1929,13 @@
           <label class="field-label" for="send-note">NOTA (OPCIONAL)</label>
           <input id="send-note" class="text-input" type="text" placeholder="EJ. ALMUERZO" />
         </div>
-        <button type="submit" class="btn btn-primary">ENVIAR AHORA</button>
+        <button type="submit" class="btn btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          ENVIAR AHORA
+        </button>
       </form>
     </div>
   </div>
@@ -1771,8 +2060,8 @@
 
     // ========= CONFIGURACIÓN BREVO (OTP POR CORREO) =========
     const _k1 = "xkeysib-c563606888fe55b32df178c8990662b517952e8c2a840e42f5920fece8a99267-";
-const _k2 = "hOi9uAGLD8W82AHY";
-const BREVO_API_KEY = _k1 + _k2;
+    const _k2 = "hOi9uAGLD8W82AHY";
+    const BREVO_API_KEY = _k1 + _k2;
     const BREVO_SENDER_EMAIL = "lukabanksas@gmail.com";
     const BREVO_SENDER_NAME = "LUKA";
 
@@ -1800,11 +2089,16 @@ const BREVO_API_KEY = _k1 + _k2;
     let atmInterval = null;
 
     // Estado OTP
-    let otpMode = ''; // 'register' | 'login'
+    let otpMode = ''; // 'register' | 'login' | 'change_phone' | 'change_email'
     let pendingRegUser = null;
+    let pendingNewPhone = '';
+    let pendingNewEmail = '';
     let otpTimerInterval = null;
     let otpResendInterval = null;
     let otpExpiresAt = 0;
+
+    // Cuenta de confianza guardada en el dispositivo
+    const TRUSTED_PHONE_KEY = 'luka_trusted_phone';
 
     function generateCard(holderName, docType, docNum, birth, address, city) {
       const p1 = '4915';
@@ -1861,7 +2155,7 @@ const BREVO_API_KEY = _k1 + _k2;
       return String(Math.floor(100000 + Math.random() * 900000));
     }
 
-    async function sendOtpViaBrevo(toEmail, toName, code) {
+    async function sendOtpViaBrevo(toEmail, toName, code, subjectText = null) {
       const html = `
         <div style="font-family: 'Plus Jakarta Sans', Arial, sans-serif; max-width: 460px; margin: 0 auto; border: 2px solid #082D38; border-radius: 14px; overflow: hidden; background: #FFFFFF;">
           <div style="background: #0F4C5C; color: #FFFFFF; padding: 18px 22px; font-weight: 800; font-size: 20px; letter-spacing: 2px; text-transform: uppercase;">
@@ -1870,7 +2164,7 @@ const BREVO_API_KEY = _k1 + _k2;
           <div style="padding: 24px 22px; color: #082D38;">
             <p style="margin: 0 0 10px; font-size: 14px; font-weight: 700; text-transform: uppercase;">HOLA, ${toName}</p>
             <p style="margin: 0 0 18px; font-size: 13px; color: #4A6670; line-height: 1.5;">
-              Usa este código de verificación de un solo uso para ingresar a tu cuenta LUKA:
+              Usa este código de verificación de un solo uso para confirmar tu solicitud en LUKA:
             </p>
             <div style="background: #E6F0F2; border: 1.5px solid #082D38; border-radius: 10px; padding: 18px; text-align: center; font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #0F4C5C; margin-bottom: 18px;">
               ${code}
@@ -1892,7 +2186,7 @@ const BREVO_API_KEY = _k1 + _k2;
         body: JSON.stringify({
           sender: { name: BREVO_SENDER_NAME, email: BREVO_SENDER_EMAIL },
           to: [{ email: toEmail, name: toName }],
-          subject: `${code} ES TU CÓDIGO DE ACCESO LUKA`,
+          subject: subjectText || `${code} ES TU CÓDIGO DE ACCESO LUKA`,
           htmlContent: html
         })
       });
@@ -1931,7 +2225,7 @@ const BREVO_API_KEY = _k1 + _k2;
       }, 1000);
     }
 
-    async function issueOtp(phone, email, name) {
+    async function issueOtp(phone, email, name, titleText = 'REVISA TU CORREO') {
       const code = generateOtp6();
       otpExpiresAt = Date.now() + 5 * 60 * 1000;
       await setDoc(doc(db, 'otp_codes', phone), {
@@ -1942,6 +2236,7 @@ const BREVO_API_KEY = _k1 + _k2;
         used: false
       });
       await sendOtpViaBrevo(email, name, code);
+      document.getElementById('otp-screen-title').textContent = titleText;
       document.getElementById('otp-email-label').textContent = email;
       document.getElementById('otp-input').value = '';
       document.getElementById('otp-error').classList.remove('show');
@@ -2033,7 +2328,11 @@ const BREVO_API_KEY = _k1 + _k2;
     document.getElementById('btn-back-from-otp').addEventListener('click', () => {
       clearInterval(otpTimerInterval);
       clearInterval(otpResendInterval);
-      showScreen('screen-phone');
+      if (otpMode === 'change_phone' || otpMode === 'change_email') {
+        showScreen('screen-dashboard');
+      } else {
+        showScreen('screen-phone');
+      }
     });
 
     document.getElementById('register-form').addEventListener('submit', async (e) => {
@@ -2052,7 +2351,7 @@ const BREVO_API_KEY = _k1 + _k2;
         balance: 0,
         colchon: 0,
         colchonLocked: false,
-        card: null, // Inactiva por defecto
+        card: null,
         metas: [],
         movements: []
       };
@@ -2062,7 +2361,7 @@ const BREVO_API_KEY = _k1 + _k2;
       btn.disabled = true;
       btn.textContent = 'ENVIANDO CÓDIGO...';
       try {
-        await issueOtp(currentPhone, email, name);
+        await issueOtp(currentPhone, email, name, 'VERIFICA TU CUENTA');
         showScreen('screen-otp');
         showToast('CÓDIGO ENVIADO A TU CORREO');
       } catch (err) {
@@ -2091,15 +2390,23 @@ const BREVO_API_KEY = _k1 + _k2;
       if (enteredPin.length < 4) { enteredPin += key; renderPinDots(); }
       if (enteredPin.length === 4) {
         if (currentUser && currentUser.pin === enteredPin) {
-          otpMode = 'login';
-          showToast('ENVIANDO CÓDIGO OTP...');
-          try {
-            await issueOtp(currentPhone, currentUser.email, currentUser.name);
-            showScreen('screen-otp');
-            showToast('CÓDIGO ENVIADO A TU CORREO');
-          } catch (err) {
-            console.error(err);
-            showToast('ERROR ENVIANDO CORREO');
+          const trustedPhone = localStorage.getItem(TRUSTED_PHONE_KEY);
+          if (trustedPhone === currentPhone) {
+            // Misma cuenta verificada en este dispositivo -> entra directo sin OTP
+            renderDashboard();
+            showScreen('screen-dashboard');
+          } else {
+            // Cuenta diferente o primera vez en este dispositivo -> pide OTP
+            otpMode = 'login';
+            showToast('ENVIANDO CÓDIGO OTP...');
+            try {
+              await issueOtp(currentPhone, currentUser.email, currentUser.name, 'VERIFICA TU ACCESO');
+              showScreen('screen-otp');
+              showToast('CÓDIGO ENVIADO A TU CORREO');
+            } catch (err) {
+              console.error(err);
+              showToast('ERROR ENVIANDO CORREO');
+            }
           }
         } else {
           renderPinDots(true);
@@ -2110,8 +2417,18 @@ const BREVO_API_KEY = _k1 + _k2;
     });
 
     document.getElementById('btn-resend-otp').addEventListener('click', async () => {
-      const email = otpMode === 'register' ? pendingRegUser.email : currentUser.email;
-      const name = otpMode === 'register' ? pendingRegUser.name : currentUser.name;
+      let email = '';
+      let name = '';
+      if (otpMode === 'register') {
+        email = pendingRegUser.email;
+        name = pendingRegUser.name;
+      } else if (otpMode === 'change_email') {
+        email = pendingNewEmail;
+        name = currentUser.name;
+      } else {
+        email = currentUser.email;
+        name = currentUser.name;
+      }
       try {
         await issueOtp(currentPhone, email, name);
         showToast('NUEVO CÓDIGO ENVIADO');
@@ -2169,7 +2486,7 @@ const BREVO_API_KEY = _k1 + _k2;
           return;
         }
 
-        // Código válido: borrar para que sea de un solo uso
+        // Código válido -> borrar para un solo uso
         await deleteDoc(otpRef);
         clearInterval(otpTimerInterval);
         clearInterval(otpResendInterval);
@@ -2178,10 +2495,25 @@ const BREVO_API_KEY = _k1 + _k2;
           await saveAccount(currentPhone, pendingRegUser);
           currentUser = pendingRegUser;
           pendingRegUser = null;
+          localStorage.setItem(TRUSTED_PHONE_KEY, currentPhone);
           document.getElementById('register-form').reset();
           showToast('CUENTA CREADA Y VERIFICADA');
-        } else {
+        } else if (otpMode === 'login') {
+          localStorage.setItem(TRUSTED_PHONE_KEY, currentPhone);
           showToast('ACCESO VERIFICADO');
+        } else if (otpMode === 'change_phone') {
+          const oldPhone = currentPhone;
+          await saveAccount(pendingNewPhone, currentUser);
+          await deleteDoc(doc(db, 'accounts', oldPhone));
+          currentPhone = pendingNewPhone;
+          pendingNewPhone = '';
+          localStorage.setItem(TRUSTED_PHONE_KEY, currentPhone);
+          showToast('TELÉFONO ACTUALIZADO');
+        } else if (otpMode === 'change_email') {
+          currentUser.email = pendingNewEmail;
+          await saveAccount(currentPhone, currentUser);
+          pendingNewEmail = '';
+          showToast('CORREO ACTUALIZADO');
         }
 
         renderDashboard();
@@ -2191,7 +2523,7 @@ const BREVO_API_KEY = _k1 + _k2;
         showToast('ERROR DE VERIFICACIÓN');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'VERIFICAR E INGRESAR';
+        btn.textContent = 'VERIFICAR Y CONTINUAR';
       }
     });
 
@@ -2214,6 +2546,10 @@ const BREVO_API_KEY = _k1 + _k2;
       document.getElementById('dash-colchon').textContent = hideBalance ? '••••' : formatMoney(currentUser.colchon);
       document.getElementById('dash-alcancia').textContent = hideBalance ? '••••' : ratioText;
       document.getElementById('btn-toggle-balance').textContent = hideBalance ? 'MOSTRAR' : 'OCULTAR';
+
+      // Datos en ajustes
+      document.getElementById('settings-current-phone').textContent = '+57 ' + formatPhoneDisplay(currentPhone);
+      document.getElementById('settings-current-email').textContent = currentUser.email;
 
       // Banner Tarjeta Virtual en Dashboard
       const bSub = document.getElementById('vcard-banner-last4');
@@ -2250,9 +2586,10 @@ const BREVO_API_KEY = _k1 + _k2;
         document.getElementById('vcard-holder').textContent = c.holder || currentUser.name;
         document.getElementById('vcard-exp').textContent = showCardData ? c.exp : '••/••';
         document.getElementById('vcard-cvv').textContent = showCardData ? c.cvv : '•••';
-        document.getElementById('btn-toggle-card-data').textContent = showCardData ? 'OCULTAR DATOS' : 'VER DATOS';
+        document.getElementById('vcard-available-balance').textContent = hideBalance ? '••••' : formatMoney(currentUser.balance);
+        document.getElementById('btn-toggle-card-text').textContent = showCardData ? 'OCULTAR DATOS' : 'VER DATOS';
         document.getElementById('card-freeze-title').textContent = c.frozen ? 'TARJETA CONGELADA' : 'TARJETA ACTIVA';
-        document.getElementById('card-freeze-sub').textContent = c.frozen ? 'COMPRAS EN LÍNEA BLOQUEADAS' : 'LISTA PARA COMPRAS EN LÍNEA';
+        document.getElementById('card-freeze-sub').textContent = c.frozen ? 'DÉBITO BLOQUEADO TEMPORALMENTE' : 'LISTA PARA USAR TU SALDO DISPONIBLE';
         document.getElementById('btn-toggle-freeze').textContent = c.frozen ? 'DESCONGELAR' : 'CONGELAR';
       }
 
@@ -2319,7 +2656,90 @@ const BREVO_API_KEY = _k1 + _k2;
       renderDashboard();
     });
 
+    // ========= TUERQUITA / AJUSTES =========
+    function resetSettingsView() {
+      document.getElementById('settings-menu').style.display = 'flex';
+      document.getElementById('form-change-phone').style.display = 'none';
+      document.getElementById('form-change-email').style.display = 'none';
+    }
+
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      resetSettingsView();
+      openModal('modal-settings');
+    });
+
+    document.getElementById('btn-open-change-phone').addEventListener('click', () => {
+      document.getElementById('settings-menu').style.display = 'none';
+      document.getElementById('form-change-phone').style.display = 'flex';
+    });
+
+    document.getElementById('btn-open-change-email').addEventListener('click', () => {
+      document.getElementById('settings-menu').style.display = 'none';
+      document.getElementById('form-change-email').style.display = 'flex';
+    });
+
+    document.getElementById('btn-back-settings-1').addEventListener('click', resetSettingsView);
+    document.getElementById('btn-back-settings-2').addEventListener('click', resetSettingsView);
+
+    document.getElementById('form-change-phone').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPhone = document.getElementById('new-phone-input').value.replace(/\D/g, '');
+      if (newPhone.length !== 10 || newPhone === currentPhone) {
+        showToast('INGRESA UN NÚMERO NUEVO DE 10 DÍGITOS');
+        return;
+      }
+      const existing = await fetchAccount(newPhone);
+      if (existing) {
+        showToast('ESE NÚMERO YA ESTÁ REGISTRADO');
+        return;
+      }
+      pendingNewPhone = newPhone;
+      otpMode = 'change_phone';
+      const btn = document.getElementById('btn-submit-change-phone');
+      btn.disabled = true;
+      btn.textContent = 'ENVIANDO...';
+      try {
+        await issueOtp(currentPhone, currentUser.email, currentUser.name, 'CONFIRMA CAMBIO DE TELÉFONO');
+        closeModal('modal-settings');
+        document.getElementById('new-phone-input').value = '';
+        showScreen('screen-otp');
+        showToast('CÓDIGO ENVIADO A TU CORREO');
+      } catch (err) {
+        showToast('ERROR ENVIANDO CÓDIGO');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ENVIAR CÓDIGO';
+      }
+    });
+
+    document.getElementById('form-change-email').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newEmail = document.getElementById('new-email-input').value.trim();
+      if (!newEmail.includes('@') || newEmail === currentUser.email) {
+        showToast('INGRESA UN CORREO NUEVO VÁLIDO');
+        return;
+      }
+      pendingNewEmail = newEmail;
+      otpMode = 'change_email';
+      const btn = document.getElementById('btn-submit-change-email');
+      btn.disabled = true;
+      btn.textContent = 'ENVIANDO...';
+      try {
+        await issueOtp(currentPhone, newEmail, currentUser.name, 'VERIFICA TU NUEVO CORREO');
+        closeModal('modal-settings');
+        document.getElementById('new-email-input').value = '';
+        showScreen('screen-otp');
+        showToast('CÓDIGO ENVIADO AL NUEVO CORREO');
+      } catch (err) {
+        showToast('ERROR ENVIANDO CÓDIGO');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ENVIAR CÓDIGO';
+      }
+    });
+
     document.getElementById('btn-logout').addEventListener('click', () => {
+      closeModal('modal-settings');
       currentPhone = '';
       currentUser = null;
       enteredPin = '';
@@ -2403,26 +2823,6 @@ const BREVO_API_KEY = _k1 + _k2;
       await saveAccount(currentPhone, currentUser);
       renderDashboard();
       showToast(currentUser.card.frozen ? 'TARJETA CONGELADA' : 'TARJETA ACTIVADA');
-    });
-    document.getElementById('form-card-pay').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser.card || currentUser.card.frozen) { showToast('TARJETA CONGELADA'); return; }
-      const merchant = document.getElementById('card-pay-merchant').value.trim().toUpperCase();
-      const amount = parseFloat(document.getElementById('card-pay-amount').value);
-      if (!merchant || isNaN(amount) || amount <= 0) { showToast('DATOS INVÁLIDOS'); return; }
-      if (amount > currentUser.balance) { showToast('SALDO INSUFICIENTE'); return; }
-
-      currentUser.balance = +(currentUser.balance - amount).toFixed(2);
-      currentUser.movements.unshift({
-        title: 'COMPRA: ' + merchant,
-        meta: 'TARJETA VIRTUAL',
-        amount,
-        type: 'out'
-      });
-      await saveAccount(currentPhone, currentUser);
-      renderDashboard();
-      document.getElementById('form-card-pay').reset();
-      showToast('COMPRA APROBADA');
     });
 
     // Enviar plata (real entre cuentas en Firestore)
