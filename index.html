@@ -3,2162 +3,1236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LUKA - Cuenta Digital</title>
+  <title>LUKA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F4F7F8;
-      --surface: #FFFFFF;
-      --surface-soft: #E6F0F2;
-      --primary: #0F4C5C;
-      --primary-hover: #0B3A47;
-      --dark: #082D38;
-      --muted: #4A6670;
-      --border: #082D38;
-      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #F5F7F8;
+      --white: #FFFFFF;
+      --petrol: #0F4C5C;
+      --petrol-dark: #0A3540;
+      --petrol-soft: #E6F0F2;
+      --ink: #0B1B20;
+      --muted: #5C6F75;
+      --border: #DCE4E7;
+      --danger: #C62828;
+      --danger-soft: #FDECEA;
+      --success: #1B7A43;
+      --success-soft: #E8F5EE;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
-      font-family: var(--font);
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--dark);
-      overflow-x: hidden;
-    }
-
-    html.no-scroll,
-    body.no-scroll {
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      overscroll-behavior: none;
-      touch-action: none;
-    }
-
-    body.no-scroll .app-shell {
-      height: 100vh;
-      height: 100dvh;
-      min-height: 0;
-      overflow: hidden;
     }
 
     body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: stretch;
     }
 
-    .app-shell {
+    .app {
       width: 100%;
-      max-width: 480px;
+      max-width: 440px;
       min-height: 100vh;
-      min-height: 100dvh;
-      background: var(--bg);
-      position: relative;
+      background: var(--white);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      padding: 16px 20px 28px;
+      position: relative;
+      padding-bottom: 84px;
     }
 
     .screen {
       display: none;
       flex-direction: column;
       flex: 1;
-      width: 100%;
-      opacity: 0;
+      padding: 20px;
     }
 
     .screen.active {
       display: flex;
-      animation: screenFadeUp 0.38s var(--ease) forwards;
     }
 
-    @keyframes screenFadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+    .hidden {
+      display: none !important;
     }
 
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--primary);
-      color: #FFFFFF;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1.5px solid var(--dark);
-      box-shadow: 0 3px 0 var(--dark);
-      flex-shrink: 0;
-    }
-
-    .brand-wordmark {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .brand-dot {
-      width: 11px;
-      height: 11px;
-      background: #FFFFFF;
-      border-radius: 2px;
-      display: inline-block;
-    }
-
-    .brand-badge {
-      background: #FFFFFF;
-      color: var(--dark);
-      font-size: 11px;
+    .brand {
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 5px 10px;
-      border-radius: 6px;
+      color: var(--petrol);
       text-transform: uppercase;
     }
 
-    .login-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: stretch;
-      width: 100%;
-      padding: 20px 0 10px;
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
 
-    .mascot-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 22px;
-    }
-
-    .mascot-frame {
-      width: 164px;
-      height: 164px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--dark);
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      box-shadow: none;
-      overflow: hidden;
-    }
-
-    .mascot-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-
-    .hero-title {
+    h1 {
       font-size: 26px;
       font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.15;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      text-align: center;
-      color: var(--dark);
-      margin-bottom: 8px;
     }
 
-    .hero-sub {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.45;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 26px;
-    }
-
-    .field-group {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .field-label {
-      display: block;
-      text-align: left;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--dark);
-      margin-bottom: 8px;
-    }
-
-    .phone-input-wrap {
-      display: flex;
-      align-items: stretch;
-      width: 100%;
-      border: 1.5px solid var(--dark);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #FFFFFF;
-      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-    }
-
-    .phone-input-wrap:focus-within {
-      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.16);
-    }
-
-    .phone-prefix {
-      background: var(--primary);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-right: 1.5px solid var(--dark);
-      user-select: none;
-    }
-
-    .text-input,
-    .phone-input {
-      width: 100%;
-      height: 54px;
-      border: 1.5px solid var(--dark);
-      border-radius: 10px;
-      background: #FFFFFF;
-      color: var(--dark);
-      font-size: 17px;
-      font-weight: 700;
-      padding: 0 16px;
-      text-align: left;
-      outline: none;
-      transition: box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-
-    .phone-input {
-      border: none;
-      border-radius: 0;
-      letter-spacing: 0.03em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .text-input:focus {
-      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.16);
-    }
-
-    .text-input::placeholder,
-    .phone-input::placeholder {
-      color: #8BA0A8;
-      font-weight: 600;
-    }
-
-    .input-error {
-      display: none;
-      font-size: 12px;
-      font-weight: 700;
-      color: #9B1C1C;
-      text-transform: uppercase;
-      margin-top: 8px;
-      text-align: left;
-    }
-
-    .input-error.show { display: block; }
-
-    .btn {
-      width: 100%;
-      height: 54px;
-      border-radius: 10px;
-      border: 1.5px solid var(--dark);
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.14s var(--ease), background 0.18s var(--ease), box-shadow 0.14s var(--ease);
-    }
-
-    .btn:active { transform: scale(0.97) translateY(1px); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 3px 0 var(--dark);
-    }
-
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-secondary {
-      background: #FFFFFF;
-      color: var(--dark);
-      box-shadow: 0 3px 0 var(--dark);
-    }
-
-    .screen-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0 20px;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1.5px solid var(--dark);
-      background: #FFFFFF;
-      color: var(--dark);
-      font-size: 20px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.14s var(--ease), background 0.15s var(--ease);
-    }
-
-    .icon-btn:active {
-      transform: scale(0.94);
-      background: var(--surface-soft);
-    }
-
-    .screen-top-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--dark);
-    }
-
-    .screen-top-brand .brand-dot {
-      background: var(--primary);
-      width: 9px;
-      height: 9px;
-    }
-
-    .screen-top-spacer { width: 44px; }
-
-    .auth-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .auth-title {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      text-align: left;
-      color: var(--dark);
-      margin-bottom: 4px;
-    }
-
-    .auth-subtitle {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      text-align: left;
-      margin-bottom: 24px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: 100%;
-    }
-
-    .pin-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      padding-bottom: 12px;
-    }
-
-    .pin-title {
-      font-size: 24px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .pin-sub {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 26px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pin-dots {
-      display: flex;
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    .pin-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid var(--dark);
-      background: #FFFFFF;
-      transition: background 0.16s var(--ease), transform 0.16s var(--ease);
-    }
-
-    .pin-dot.filled {
-      background: var(--primary);
-      transform: scale(1.15);
-    }
-
-    .pin-dot.error {
-      background: #B91C1C;
-      border-color: #B91C1C;
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      width: 100%;
-      max-width: 320px;
-    }
-
-    .key-btn {
-      height: 66px;
-      border-radius: 12px;
-      border: 1.5px solid var(--dark);
-      background: #FFFFFF;
-      color: var(--dark);
-      font-size: 24px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-variant-numeric: tabular-nums;
-      box-shadow: 0 2px 0 var(--dark);
-      transition: transform 0.12s var(--ease), background 0.12s var(--ease);
-    }
-
-    .key-btn:active {
-      transform: scale(0.95) translateY(1px);
-      background: var(--surface-soft);
-    }
-
-    .key-btn.key-muted {
-      background: var(--surface-soft);
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    #screen-dashboard.active > * {
-      opacity: 0;
-      animation: screenFadeUp 0.42s var(--ease) forwards;
-    }
-    #screen-dashboard.active > *:nth-child(1) { animation-delay: 0.03s; }
-    #screen-dashboard.active > *:nth-child(2) { animation-delay: 0.08s; }
-    #screen-dashboard.active > *:nth-child(3) { animation-delay: 0.13s; }
-    #screen-dashboard.active > *:nth-child(4) { animation-delay: 0.18s; }
-    #screen-dashboard.active > *:nth-child(5) { animation-delay: 0.23s; }
-
-    .dash-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      gap: 12px;
-    }
-
-    .dash-user {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .avatar-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      border: 1.5px solid var(--dark);
-      background: #FFFFFF;
-      padding: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: none;
-      overflow: hidden;
-    }
-
-    .user-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .user-greeting {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .user-name {
+    h2 {
       font-size: 18px;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: 0.03em;
     }
 
-    .logout-btn {
-      height: 40px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1.5px solid var(--dark);
-      background: #FFFFFF;
-      color: var(--dark);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .balance-card {
-      background: var(--primary);
-      color: #FFFFFF;
-      border: 1.5px solid var(--dark);
-      border-radius: 16px;
-      padding: 22px 20px;
-      box-shadow: 0 4px 0 var(--dark);
-      margin-bottom: 16px;
-    }
-
-    .balance-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .balance-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .eye-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .balance-amount {
-      font-size: 42px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 16px;
-    }
-
-    .balance-subrow {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      padding-top: 14px;
-    }
-
-    .sub-metric {
+    .field {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
-    .sub-metric-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .sub-metric-val {
-      font-size: 15px;
+    .field label {
+      font-size: 11px;
       font-weight: 800;
-      font-variant-numeric: tabular-nums;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
-    /* VIRTUAL CARD BANNER */
-    .vcard-banner {
-      background: var(--dark);
-      color: #FFFFFF;
-      border: 1.5px solid var(--dark);
-      border-radius: 14px;
+    input, select {
+      width: 100%;
       padding: 14px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      box-shadow: 0 3px 0 rgba(8, 45, 56, 0.25);
-      transition: transform 0.14s var(--ease);
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
     }
 
-    .vcard-banner:active {
-      transform: scale(0.98);
+    input:focus, select:focus {
+      border-color: var(--petrol);
     }
 
-    .vcard-banner-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .vcard-banner-title {
+    .btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.05em;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .vcard-banner-sub {
+    .btn-primary {
+      background: var(--petrol);
+      color: var(--white);
+    }
+
+    .btn-primary:active {
+      background: var(--petrol-dark);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--petrol);
+      border-color: var(--petrol);
+    }
+
+    .btn-soft {
+      background: var(--petrol-soft);
+      color: var(--petrol);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #F5C2C0;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--petrol-soft);
+      color: var(--petrol);
+    }
+
+    .pill-muted {
+      background: #ECEFF1;
+      color: var(--muted);
+    }
+
+    .pill-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .card-box {
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      background: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .hero-balance {
+      background: var(--petrol);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .hero-amount {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+    }
+
+    .hero-sub {
       font-size: 12px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.78);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .vcard-status-pill {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 9px;
-      border-radius: 6px;
-      background: #FFFFFF;
-      color: var(--dark);
-    }
-
-    .vcard-status-pill.frozen {
-      background: #FEE2E2;
-      color: #991B1B;
-    }
-
-    /* VIRTUAL CARD VISUAL IN MODAL */
-    .vcard-visual {
-      background: var(--primary);
-      color: #FFFFFF;
-      border: 1.5px solid var(--dark);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .vcard-visual.frozen {
-      background: #4A6670;
-    }
-
-    .vcard-visual-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .vcard-number {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 20px;
-    }
-
-    .vcard-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
-    .vcard-meta-label {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .vcard-meta-val {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+      margin-top: 8px;
     }
 
     .actions-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .action-card {
-      background: #FFFFFF;
-      border: 1.5px solid var(--dark);
-      border-radius: 12px;
-      padding: 16px 14px;
+    .action-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      background: var(--white);
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 3px 0 var(--dark);
-      transition: transform 0.14s var(--ease), background 0.14s var(--ease);
-      text-align: left;
     }
 
-    .action-card:active {
-      transform: scale(0.97) translateY(1px);
-      background: var(--surface-soft);
-    }
-
-    .action-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: var(--surface-soft);
-      color: var(--primary);
-      padding: 4px 8px;
-      border-radius: 5px;
-      border: 1px solid var(--dark);
-    }
-
-    .action-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--dark);
-    }
-
-    .action-desc {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--dark);
-    }
-
-    .movements-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .mov-item {
-      background: #FFFFFF;
-      border: 1.5px solid var(--dark);
+    .action-icon {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      padding: 13px 14px;
+      background: var(--petrol-soft);
+      color: var(--petrol);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .mov-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .mov-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .mov-meta {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .mov-amount {
-      font-size: 15px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .mov-amount.in { color: var(--primary); }
-    .mov-amount.out { color: var(--dark); }
-
-    .empty-state {
-      background: #FFFFFF;
-      border: 1.5px dashed var(--muted);
-      border-radius: 12px;
-      padding: 24px 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 45, 56, 0.55);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      z-index: 999;
-      align-items: flex-end;
       justify-content: center;
-      padding: 12px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeOverlay 0.22s var(--ease) forwards;
-    }
-
-    @keyframes fadeOverlay {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 460px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--dark);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 12px 30px rgba(8, 45, 56, 0.25);
-      max-height: 90vh;
-      overflow-y: auto;
-      animation: sheetSlideUp 0.28s var(--ease) forwards;
-    }
-
-    @keyframes sheetSlideUp {
-      from { opacity: 0; transform: translateY(28px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px solid var(--surface-soft);
-    }
-
-    .modal-title {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--dark);
     }
 
-    .chip-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .chip-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1.5px solid var(--dark);
-      background: var(--surface-soft);
-      color: var(--dark);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .seg-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: 1.5px solid var(--dark);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .seg-btn {
-      height: 44px;
-      border: none;
-      background: #FFFFFF;
-      color: var(--dark);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      background: var(--primary);
-      color: #FFFFFF;
-    }
-
-    .info-box {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--dark);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .info-box-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .info-box-val {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--dark);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .lock-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--dark);
-      border-radius: 10px;
-      background: #FFFFFF;
-    }
-
-    .lock-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .lock-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--dark);
-    }
-
-    .lock-sub {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .lock-btn {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1.5px solid var(--dark);
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 12px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--dark);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0 6px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.3s var(--ease);
-    }
-
-    .meta-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .meta-item {
-      border: 1.5px solid var(--dark);
-      border-radius: 12px;
-      padding: 12px;
-      background: #FFFFFF;
-    }
-
-    .meta-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .meta-item-name {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--dark);
-    }
-
-    .meta-item-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .mini-btn {
-      padding: 4px 8px;
+    .action-label {
       font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      border: 1.5px solid var(--dark);
-      border-radius: 6px;
-      background: var(--surface-soft);
-      color: var(--dark);
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .v-card-banner {
+      border: 1.5px solid var(--petrol);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
       cursor: pointer;
+      background: var(--petrol-soft);
     }
 
-    .mini-btn.danger {
-      background: #FEE2E2;
-      color: #991B1B;
+    .plastic-card {
+      background: var(--petrol);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border: 1.5px solid var(--petrol-dark);
     }
 
-    .atm-code-box {
-      background: var(--primary);
-      color: #FFFFFF;
-      border: 1.5px solid var(--dark);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      margin-top: 16px;
+    .plastic-card.frozen {
+      background: #4E6066;
+      border-color: #3B494E;
     }
 
-    .atm-code-val {
-      font-size: 32px;
+    .plastic-number {
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: 0.14em;
-      font-variant-numeric: tabular-nums;
-      margin: 6px 0;
+    }
+
+    .plastic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .plastic-meta-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+    }
+
+    .plastic-meta-val {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .tx-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .tx-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tx-amount {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .tx-in { color: var(--success); }
+    .tx-out { color: var(--ink); }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px 14px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--petrol);
     }
 
     .toast {
       position: fixed;
-      top: 18px;
+      top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: var(--dark);
-      color: #FFFFFF;
-      padding: 12px 18px;
-      border-radius: 10px;
+      transform: translateX(-50%);
+      max-width: 400px;
+      width: calc(100% - 32px);
+      background: var(--ink);
+      color: var(--white);
+      padding: 13px 16px;
+      border-radius: 12px;
       font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-weight: 700;
       text-transform: uppercase;
-      z-index: 2000;
-      opacity: 0;
-      transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
-      pointer-events: none;
-      max-width: 92vw;
+      letter-spacing: 0.04em;
       text-align: center;
+      z-index: 999;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--success); }
+
+    .mascot {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--petrol-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--petrol);
+      border-radius: 999px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 10px 0 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast"></div>
+  <div id="toast" class="toast hidden"></div>
 
-  <main class="app-shell">
-    <!-- SCREEN 1: PHONE LOGIN -->
-    <section class="screen active" id="screen-phone">
-      <header class="brand-bar">
-        <div class="brand-wordmark">
-          <span class="brand-dot"></span>
-          <span>LUKA</span>
+  <div class="app">
+    <!-- Topbar (solo visible con sesión) -->
+    <div id="topbar" class="topbar hidden">
+      <div class="brand">LUKA</div>
+      <button id="btn-logout" class="pill pill-muted" style="border:none;cursor:pointer;">Salir</button>
+    </div>
+
+    <!-- 1. AUTH SCREEN (Login / Registro con OTP por correo) -->
+    <section id="screen-auth" class="screen active">
+      <div style="margin-top: 24px; margin-bottom: 24px;">
+        <img class="mascot" src="https://res.cloudinary.com/demo/image/upload/v1/sample.png" alt="LUKA" onerror="this.style.display='none'" />
+        <div class="brand" style="margin-bottom: 6px;">LUKA</div>
+        <h1>Tu plata digital sin vueltas.</h1>
+        <p style="font-size: 14px; color: var(--muted); margin-top: 6px; font-weight: 500;">
+          Ingresa con tu celular y verifica con un código de 6 dígitos en tu correo.
+        </p>
+      </div>
+
+      <!-- Paso 1: Teléfono -->
+      <div id="auth-step-phone" class="card-box">
+        <div class="field">
+          <label>Número de celular (10 dígitos)</label>
+          <input id="auth-phone" type="tel" maxlength="10" placeholder="3001234567" />
         </div>
-        <span class="brand-badge">COLOMBIA</span>
-      </header>
+        <button id="btn-check-phone" class="btn btn-primary">Continuar</button>
+      </div>
 
-      <div class="login-body">
-        <div class="mascot-wrap">
-          <div class="mascot-frame">
-            <img
-              class="mascot-img"
-              src="https://res.cloudinary.com/lslbqjsx/image/upload/f_auto,q_auto/1001728885"
-              alt="LUKA"
-            />
-          </div>
+      <!-- Paso 2: Registro (si no existe) -->
+      <div id="auth-step-register" class="card-box hidden">
+        <div class="section-title">Crear cuenta</div>
+        <div class="field">
+          <label>Nombre completo</label>
+          <input id="reg-name" type="text" placeholder="Juan Rivera" />
         </div>
-
-        <h1 class="hero-title">TU PLATA, SIN FILAS NI ENREDOS.</h1>
-        <p class="hero-sub">ENTRA CON TU NÚMERO DE CELULAR. RÁPIDA, CLARA Y SIEMPRE LISTA.</p>
-
-        <div class="field-group">
-          <label class="field-label" for="phone-input">NÚMERO DE CELULAR</label>
-          <div class="phone-input-wrap">
-            <span class="phone-prefix">+57</span>
-            <input
-              id="phone-input"
-              class="phone-input"
-              type="tel"
-              inputmode="numeric"
-              maxlength="12"
-              placeholder="300 123 4567"
-              autocomplete="tel"
-            />
-          </div>
-          <span class="input-error" id="phone-error">INGRESA UN NÚMERO VÁLIDO DE 10 DÍGITOS.</span>
+        <div class="field">
+          <label>Correo electrónico (recibirás tu código)</label>
+          <input id="reg-email" type="email" placeholder="tucorreo@gmail.com" />
         </div>
+        <button id="btn-send-reg-otp" class="btn btn-primary">Enviar código OTP</button>
+        <button id="btn-back-phone-1" class="btn btn-soft" style="margin-top:8px;">Volver</button>
+      </div>
 
-        <button class="btn btn-primary" id="btn-continue-phone" style="margin-top: 16px;">
-          CONTINUAR
-        </button>
+      <!-- Paso 3: Verificación OTP -->
+      <div id="auth-step-otp" class="card-box hidden">
+        <div class="section-title">Código de verificación</div>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px; font-weight: 600;">
+          Enviamos un código de 6 dígitos a <strong id="otp-email-label" style="color:var(--ink);"></strong>. Vence en 5 minutos.
+        </p>
+        <div class="field">
+          <label>Código de 6 dígitos</label>
+          <input id="otp-input" type="tel" maxlength="6" placeholder="000000" style="text-align:center; font-size:24px; letter-spacing:0.3em;" />
+        </div>
+        <button id="btn-verify-otp" class="btn btn-primary">Verificar e ingresar</button>
+        <button id="btn-resend-otp" class="btn btn-soft" style="margin-top:8px;">Reenviar código</button>
       </div>
     </section>
 
-    <!-- SCREEN 2: REGISTER -->
-    <section class="screen" id="screen-register">
-      <div class="screen-top">
-        <button class="icon-btn" id="btn-back-from-reg" aria-label="Volver">←</button>
-        <div class="screen-top-brand">
-          <span class="brand-dot"></span>
-          <span>LUKA</span>
-        </div>
-        <div class="screen-top-spacer"></div>
-      </div>
-
-      <div class="auth-content">
-        <h2 class="auth-title">CREA TU CUENTA</h2>
-        <p class="auth-subtitle" id="reg-phone-label">+57 300 000 0000</p>
-
-        <form class="form-stack" id="register-form" novalidate>
-          <div class="field-group">
-            <label class="field-label" for="reg-name">NOMBRE COMPLETO</label>
-            <input id="reg-name" class="text-input" type="text" placeholder="EJ. SOFÍA HERRERA" required />
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="reg-email">CORREO ELECTRÓNICO</label>
-            <input id="reg-email" class="text-input" type="email" placeholder="nombre@correo.com" style="text-transform: none;" required />
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="reg-pin">CREA TU CLAVE DE 4 DÍGITOS</label>
-            <input id="reg-pin" class="text-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required />
-          </div>
-
-          <span class="input-error" id="reg-error">COMPLETA TODOS LOS CAMPOS CORRECTAMENTE.</span>
-
-          <button type="submit" class="btn btn-primary" id="btn-submit-reg" style="margin-top: 8px;">
-            CREAR CUENTA
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- SCREEN 3: PIN -->
-    <section class="screen" id="screen-pin">
-      <div class="screen-top">
-        <button class="icon-btn" id="btn-back-from-pin" aria-label="Volver">←</button>
-        <div class="screen-top-brand">
-          <span class="brand-dot"></span>
-          <span>LUKA</span>
-        </div>
-        <div class="screen-top-spacer"></div>
-      </div>
-
-      <div class="pin-content">
-        <h2 class="pin-title">INGRESA TU CLAVE</h2>
-        <p class="pin-sub" id="pin-phone-label">+57 300 000 0000</p>
-
-        <div class="pin-dots" id="pin-dots">
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-        </div>
-
-        <div class="keypad" id="keypad">
-          <button class="key-btn" data-key="1">1</button>
-          <button class="key-btn" data-key="2">2</button>
-          <button class="key-btn" data-key="3">3</button>
-          <button class="key-btn" data-key="4">4</button>
-          <button class="key-btn" data-key="5">5</button>
-          <button class="key-btn" data-key="6">6</button>
-          <button class="key-btn" data-key="7">7</button>
-          <button class="key-btn" data-key="8">8</button>
-          <button class="key-btn" data-key="9">9</button>
-          <button class="key-btn key-muted" data-key="clear">C</button>
-          <button class="key-btn" data-key="0">0</button>
-          <button class="key-btn key-muted" data-key="del">⌫</button>
-        </div>
-
-        <span class="input-error" id="pin-error" style="text-align:center; margin-top:16px;">
-          CLAVE INCORRECTA. INTENTA DE NUEVO.
-        </span>
-      </div>
-    </section>
-
-    <!-- SCREEN 4: DASHBOARD -->
-    <section class="screen" id="screen-dashboard">
-      <header class="dash-header">
-        <div class="dash-user">
-          <div class="avatar-box">
-            <img
-              class="mascot-img"
-              src="https://res.cloudinary.com/lslbqjsx/image/upload/f_auto,q_auto/1001728885"
-              alt="LUKA"
-            />
-          </div>
-          <div class="user-meta">
-            <span class="user-greeting">HOLA</span>
-            <span class="user-name" id="dash-user-name">USUARIO</span>
-          </div>
-        </div>
-        <button class="logout-btn" id="btn-logout">SALIR</button>
-      </header>
-
-      <div class="balance-card">
-        <div class="balance-top">
-          <span class="balance-label">DISPONIBLE</span>
-          <button class="eye-btn" id="btn-toggle-balance">OCULTAR</button>
-        </div>
-        <div class="balance-amount" id="dash-balance">$0.00</div>
-        <div class="balance-subrow">
-          <div class="sub-metric">
-            <span class="sub-metric-label">COLCHÓN</span>
-            <span class="sub-metric-val" id="dash-colchon">$0.00</span>
-          </div>
-          <div class="sub-metric">
-            <span class="sub-metric-label">ALCANCÍA</span>
-            <span class="sub-metric-val" id="dash-alcancia">$0 / $0</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- TARJETA VIRTUAL BANNER -->
-      <div class="vcard-banner" data-modal="modal-card">
-        <div class="vcard-banner-left">
-          <span class="vcard-banner-title">TARJETA VIRTUAL</span>
-          <span class="vcard-banner-sub" id="vcard-banner-last4">•••• •••• •••• 0000</span>
-        </div>
-        <span class="vcard-status-pill" id="vcard-banner-status">ACTIVA</span>
+    <!-- 2. DASHBOARD -->
+    <section id="screen-home" class="screen">
+      <div class="hero-balance">
+        <div class="hero-label">Saldo disponible</div>
+        <div id="home-balance" class="hero-amount">$0</div>
+        <div id="home-user-sub" class="hero-sub"></div>
       </div>
 
       <div class="actions-grid">
-        <button class="action-card" data-modal="modal-send">
-          <span class="action-tag">ENVÍO</span>
-          <span class="action-title">ENVIAR</span>
-          <span class="action-desc">A OTRO CELULAR</span>
-        </button>
-        <button class="action-card" data-modal="modal-withdraw">
-          <span class="action-tag">CAJERO</span>
-          <span class="action-title">RETIRAR</span>
-          <span class="action-desc">CÓDIGO TEMPORAL</span>
-        </button>
-        <button class="action-card" data-modal="modal-colchon">
-          <span class="action-tag">AHORRO</span>
-          <span class="action-title">COLCHÓN</span>
-          <span class="action-desc">CON CANDADO</span>
-        </button>
-        <button class="action-card" data-modal="modal-alcancia">
-          <span class="action-tag">META</span>
-          <span class="action-title">ALCANCÍA</span>
-          <span class="action-desc">TUS METAS</span>
-        </button>
+        <div class="action-item" onclick="switchTab('send')">
+          <div class="action-icon">↗</div>
+          <div class="action-label">Enviar</div>
+        </div>
+        <div class="action-item" onclick="switchTab('withdraw')">
+          <div class="action-icon">↓</div>
+          <div class="action-label">Retirar</div>
+        </div>
+        <div class="action-item" onclick="switchTab('goals')">
+          <div class="action-icon">◎</div>
+          <div class="action-label">Alcancía</div>
+        </div>
+        <div class="action-item" onclick="switchTab('card')">
+          <div class="action-icon">▣</div>
+          <div class="action-label">Tarjeta</div>
+        </div>
       </div>
 
-      <section>
-        <div class="section-head">
-          <h3 class="section-title">MOVIMIENTOS</h3>
-        </div>
-        <div class="movements-list" id="movements-list"></div>
-      </section>
-    </section>
-  </main>
-
-  <!-- MODAL: TARJETA VIRTUAL -->
-  <div class="modal-backdrop" id="modal-card">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 class="modal-title">TARJETA VIRTUAL</h3>
-        <button class="icon-btn" data-close="modal-card">×</button>
-      </div>
-
-      <div class="vcard-visual" id="vcard-visual">
-        <div class="vcard-visual-top">
-          <span style="font-weight:800; letter-spacing:0.06em; font-size:15px;">LUKA DÉBITO</span>
-          <span class="vcard-status-pill" id="vcard-modal-status">ACTIVA</span>
-        </div>
-        <div class="vcard-number" id="vcard-number">•••• •••• •••• 0000</div>
-        <div class="vcard-bottom">
-          <div>
-            <div class="vcard-meta-label">TITULAR</div>
-            <div class="vcard-meta-val" id="vcard-holder">USUARIO</div>
-          </div>
-          <div>
-            <div class="vcard-meta-label">VENCE</div>
-            <div class="vcard-meta-val" id="vcard-exp">••/••</div>
-          </div>
-          <div>
-            <div class="vcard-meta-label">CVV</div>
-            <div class="vcard-meta-val" id="vcard-cvv">•••</div>
+      <!-- Banner Tarjeta Virtual -->
+      <div class="v-card-banner" onclick="switchTab('card')">
+        <div>
+          <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:var(--petrol);">Tarjeta Virtual LUKA</div>
+          <div id="home-card-sub" style="font-size:12px; font-weight:600; color:var(--muted); margin-top:2px;">
+            Desactivada por defecto · Actívala si la necesitas
           </div>
         </div>
+        <span id="home-card-pill" class="pill pill-muted">SIN ACTIVAR</span>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;">
-        <button type="button" class="btn btn-secondary" id="btn-toggle-card-data" style="height:44px; font-size:12px;">VER DATOS</button>
-        <button type="button" class="btn btn-secondary" id="btn-copy-card" style="height:44px; font-size:12px;">COPIAR N°</button>
-      </div>
-
-      <div class="lock-row">
-        <div class="lock-text">
-          <span class="lock-title" id="card-freeze-title">TARJETA ACTIVA</span>
-          <span class="lock-sub" id="card-freeze-sub">LISTA PARA COMPRAS EN LÍNEA</span>
-        </div>
-        <button class="lock-btn" id="btn-toggle-freeze">CONGELAR</button>
-      </div>
-
-      <div style="padding-top:14px; border-top:1.5px solid var(--surface-soft);">
-        <div class="field-label">SIMULAR COMPRA</div>
-        <form class="form-stack" id="form-card-pay">
-          <input id="card-pay-merchant" class="text-input" type="text" placeholder="EJ. AMAZON / RAPPI" style="height:48px; font-size:14px;" required />
-          <input id="card-pay-amount" class="text-input" type="number" step="0.01" min="0.01" placeholder="MONTO ($)" style="height:48px; font-size:14px;" required />
-          <button type="submit" class="btn btn-primary" style="height:48px; font-size:13px;">PAGAR CON TARJETA</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: ENVIAR -->
-  <div class="modal-backdrop" id="modal-send">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 class="modal-title">ENVIAR PLATA</h3>
-        <button class="icon-btn" data-close="modal-send">×</button>
-      </div>
-      <form class="form-stack" id="form-send">
-        <div class="field-group">
-          <label class="field-label" for="send-to">CELULAR DESTINO</label>
-          <input id="send-to" class="text-input" type="tel" inputmode="numeric" maxlength="10" placeholder="3005558899" required />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="send-amount">MONTO ($)</label>
-          <input id="send-amount" class="text-input" type="number" step="0.01" min="0.01" placeholder="25.00" required />
-          <div class="chip-row">
-            <button type="button" class="chip-btn" data-fill="send-amount" data-val="10.00">$10.00</button>
-            <button type="button" class="chip-btn" data-fill="send-amount" data-val="25.00">$25.00</button>
-            <button type="button" class="chip-btn" data-fill="send-amount" data-val="50.00">$50.00</button>
-          </div>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="send-note">NOTA (OPCIONAL)</label>
-          <input id="send-note" class="text-input" type="text" placeholder="EJ. ALMUERZO" />
-        </div>
-        <button type="submit" class="btn btn-primary">ENVIAR AHORA</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: RETIRAR -->
-  <div class="modal-backdrop" id="modal-withdraw">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 class="modal-title">RETIRAR / CAJERO</h3>
-        <button class="icon-btn" data-close="modal-withdraw">×</button>
-      </div>
-      <form class="form-stack" id="form-withdraw">
-        <div class="field-group">
-          <label class="field-label" for="withdraw-amount">MONTO A RETIRAR ($)</label>
-          <input id="withdraw-amount" class="text-input" type="number" step="0.01" min="1" placeholder="20.00" required />
-          <div class="chip-row">
-            <button type="button" class="chip-btn" data-fill="withdraw-amount" data-val="20.00">$20.00</button>
-            <button type="button" class="chip-btn" data-fill="withdraw-amount" data-val="50.00">$50.00</button>
-            <button type="button" class="chip-btn" data-fill="withdraw-amount" data-val="100.00">$100.00</button>
-          </div>
-        </div>
-        <button type="submit" class="btn btn-primary">GENERAR CÓDIGO</button>
-      </form>
-      <div id="atm-code-container" style="display:none;">
-        <div class="atm-code-box">
-          <div class="info-box-label" style="color:rgba(255,255,255,0.85);">CÓDIGO DE RETIRO</div>
-          <div class="atm-code-val" id="atm-code-val">000000</div>
-          <div class="info-box-label" style="color:#FFFFFF;" id="atm-timer">VENCE EN 30:00</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: COLCHÓN -->
-  <div class="modal-backdrop" id="modal-colchon">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 class="modal-title">COLCHÓN</h3>
-        <button class="icon-btn" data-close="modal-colchon">×</button>
-      </div>
-      <div class="info-box">
-        <div class="info-box-label">GUARDADO EN COLCHÓN</div>
-        <div class="info-box-val" id="colchon-modal-val">$0.00</div>
-      </div>
-      <div class="lock-row">
-        <div class="lock-text">
-          <span class="lock-title" id="lock-status-title">CANDADO ABIERTO</span>
-          <span class="lock-sub" id="lock-status-sub">PUEDES RETIRAR CUANDO QUIERAS</span>
-        </div>
-        <button class="lock-btn" id="btn-toggle-lock">BLOQUEAR</button>
-      </div>
-      <div class="seg-toggle">
-        <button type="button" class="seg-btn active" id="seg-colchon-in">GUARDAR</button>
-        <button type="button" class="seg-btn" id="seg-colchon-out">SACAR</button>
-      </div>
-      <form class="form-stack" id="form-colchon">
-        <div class="field-group">
-          <label class="field-label" for="colchon-amount">MONTO ($)</label>
-          <input id="colchon-amount" class="text-input" type="number" step="0.01" min="0.01" placeholder="25.00" required />
-        </div>
-        <button type="submit" class="btn btn-primary" id="btn-colchon-submit">GUARDAR EN COLCHÓN</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: ALCANCÍA -->
-  <div class="modal-backdrop" id="modal-alcancia">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 class="modal-title">ALCANCÍA</h3>
-        <button class="icon-btn" data-close="modal-alcancia">×</button>
-      </div>
-
-      <div class="info-box">
+      <!-- Colchón -->
+      <div class="card-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="info-box-label">TOTAL AHORRADO / METAS</span>
-          <span class="info-box-label" id="alcancia-pct-display">0%</span>
-        </div>
-        <div class="info-box-val" id="alcancia-total-ratio" style="font-size:22px; margin:4px 0;">$0 / $0</div>
-        <div class="progress-track">
-          <div class="progress-fill" id="alcancia-progress-fill"></div>
-        </div>
-      </div>
-
-      <div class="meta-list" id="metas-list"></div>
-
-      <div id="meta-move-box" style="display:none; margin-bottom:16px; padding-top:12px; border-top:1.5px solid var(--surface-soft);">
-        <div class="field-label" id="meta-move-title">MOVER EN META</div>
-        <div class="seg-toggle">
-          <button type="button" class="seg-btn active" id="seg-alcancia-in">ABONAR</button>
-          <button type="button" class="seg-btn" id="seg-alcancia-out">RETIRAR</button>
-        </div>
-        <form class="form-stack" id="form-alcancia">
-          <div class="field-group">
-            <label class="field-label" for="alcancia-amount">MONTO ($)</label>
-            <input id="alcancia-amount" class="text-input" type="number" step="0.01" min="0.01" placeholder="20.00" required />
+          <div>
+            <div class="section-title" style="margin-bottom:2px;">Colchón</div>
+            <div id="home-colchon" style="font-size:20px; font-weight:800;">$0</div>
           </div>
-          <button type="submit" class="btn btn-primary" id="btn-alcancia-submit">ABONAR A META</button>
-        </form>
+          <button class="btn btn-soft" style="width:auto; padding:10px 14px;" onclick="openColchonPrompt()">Mover</button>
+        </div>
       </div>
 
-      <div style="padding-top:14px; border-top:1.5px solid var(--surface-soft);">
-        <div class="field-label" id="meta-form-title">NUEVA META</div>
-        <input type="hidden" id="meta-edit-id" value="" />
-        <div style="display:grid; grid-template-columns: 1fr 110px; gap:8px; margin-bottom:10px;">
-          <input id="meta-name-input" class="text-input" type="text" placeholder="EJ. MOTO" style="height:44px; font-size:13px;" />
-          <input id="meta-goal-input" class="text-input" type="number" step="0.01" min="1" placeholder="500.00" style="height:44px; font-size:13px;" />
+      <!-- Movimientos -->
+      <div class="section-title">Últimos movimientos</div>
+      <div id="home-tx-list" class="card-box" style="padding: 8px 16px;"></div>
+    </section>
+
+    <!-- 3. ENVIAR DINERO -->
+    <section id="screen-send" class="screen">
+      <h2 style="margin-bottom:14px;">Enviar dinero</h2>
+      <div class="card-box">
+        <div class="field">
+          <label>Celular destino (10 dígitos)</label>
+          <input id="send-phone" type="tel" maxlength="10" placeholder="3009876543" />
         </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-secondary" id="btn-save-meta" style="height:44px; font-size:12px;">AGREGAR META</button>
-          <button type="button" class="btn btn-secondary" id="btn-cancel-edit-meta" style="height:44px; font-size:12px; display:none; width:auto; padding:0 14px;">CANCELAR</button>
+        <div class="field">
+          <label>Monto en COP</label>
+          <input id="send-amount" type="number" min="100" placeholder="10000" />
         </div>
+        <button id="btn-send-money" class="btn btn-primary">Enviar ahora</button>
       </div>
-    </div>
+    </section>
+
+    <!-- 4. RETIRAR DINERO -->
+    <section id="screen-withdraw" class="screen">
+      <h2 style="margin-bottom:14px;">Retirar dinero</h2>
+      <div class="card-box">
+        <div class="field">
+          <label>Monto a retirar (COP)</label>
+          <input id="withdraw-amount" type="number" min="10000" step="1000" placeholder="20000" />
+        </div>
+        <button id="btn-gen-withdraw" class="btn btn-primary">Generar código de retiro</button>
+      </div>
+      <div id="withdraw-code-box" class="card-box hidden" style="text-align:center; border-color:var(--petrol);">
+        <div class="section-title">Código para cajero / corresponsal</div>
+        <div id="withdraw-code" style="font-size:34px; font-weight:800; letter-spacing:0.2em; color:var(--petrol); margin:8px 0;"></div>
+        <div style="font-size:12px; font-weight:700; color:var(--muted);">Válido por 30 minutos</div>
+      </div>
+    </section>
+
+    <!-- 5. ALCANCÍA (Inicia $0 / $0 sin metas mock) -->
+    <section id="screen-goals" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2>Alcancía</h2>
+        <div id="goals-total-pill" class="pill">$0 / $0</div>
+      </div>
+
+      <div class="card-box">
+        <div class="section-title">Nueva meta</div>
+        <div class="field">
+          <label>Nombre de la meta</label>
+          <input id="goal-name" type="text" placeholder="Ej. Moto, Viaje, Estudio" />
+        </div>
+        <div class="field">
+          <label>Monto objetivo (COP)</label>
+          <input id="goal-target" type="number" min="1000" placeholder="500000" />
+        </div>
+        <button id="btn-add-goal" class="btn btn-primary">Crear meta</button>
+      </div>
+
+      <div id="goals-list"></div>
+    </section>
+
+    <!-- 6. TARJETA VIRTUAL (Apartado propio, nace inactiva) -->
+    <section id="screen-card" class="screen">
+      <h2 style="margin-bottom:14px;">Tarjeta Virtual</h2>
+
+      <!-- Estado A: SIN ACTIVAR -->
+      <div id="card-inactive-view" class="card-box">
+        <div style="margin-bottom:14px;">
+          <span class="pill pill-muted">SIN ACTIVAR</span>
+          <h3 style="font-size:17px; font-weight:800; margin-top:10px;">Activa tu tarjeta débito digital</h3>
+          <p style="font-size:13px; color:var(--muted); margin-top:4px; font-weight:500;">
+            Completa tus datos reales para emitir tu tarjeta virtual LUKA. Solo se activa si la solicitas.
+          </p>
+        </div>
+
+        <div class="field">
+          <label>Nombre que aparecerá en la tarjeta</label>
+          <input id="card-form-holder" type="text" placeholder="JUAN RIVERA" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Tipo doc.</label>
+            <select id="card-form-doctype">
+              <option value="CC">CC</option>
+              <option value="TI">TI</option>
+              <option value="CE">CE</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Número doc.</label>
+            <input id="card-form-docnum" type="tel" placeholder="1000000000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Fecha de nacimiento</label>
+          <input id="card-form-birth" type="date" />
+        </div>
+        <div class="field">
+          <label>Dirección y ciudad de facturación</label>
+          <input id="card-form-address" type="text" placeholder="Cra 1 # 2-3, Cartago" />
+        </div>
+        <div class="field">
+          <label>PIN de seguridad (4 dígitos)</label>
+          <input id="card-form-pin" type="password" maxlength="4" placeholder="••••" />
+        </div>
+        <label class="checkbox-row">
+          <input id="card-form-terms" type="checkbox" />
+          <span>Acepto los términos de emisión y uso de la Tarjeta Virtual LUKA.</span>
+        </label>
+        <button id="btn-activate-card" class="btn btn-primary">Activar Tarjeta Virtual</button>
+      </div>
+
+      <!-- Estado B: ACTIVA -->
+      <div id="card-active-view" class="hidden">
+        <div id="plastic-card-el" class="plastic-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:16px; font-weight:800; letter-spacing:0.08em;">LUKA</span>
+            <span id="card-status-badge" class="pill" style="background:rgba(255,255,255,0.2); color:#fff;">ACTIVA</span>
+          </div>
+          <div id="card-number-display" class="plastic-number">•••• •••• •••• ••••</div>
+          <div class="plastic-row">
+            <div>
+              <div class="plastic-meta-label">Titular</div>
+              <div id="card-holder-display" class="plastic-meta-val">-</div>
+            </div>
+            <div>
+              <div class="plastic-meta-label">Vence</div>
+              <div id="card-exp-display" class="plastic-meta-val">--/--</div>
+            </div>
+            <div>
+              <div class="plastic-meta-label">CVV</div>
+              <div id="card-cvv-display" class="plastic-meta-val">•••</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2" style="margin-bottom:10px;">
+          <button id="btn-toggle-card-data" class="btn btn-soft">Ver datos</button>
+          <button id="btn-copy-card" class="btn btn-outline">Copiar número</button>
+        </div>
+        <button id="btn-freeze-card" class="btn btn-danger">Congelar tarjeta</button>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav hidden">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span>⌂</span><span>Inicio</span>
+      </button>
+      <button class="nav-btn" data-tab="send" onclick="switchTab('send')">
+        <span>↗</span><span>Enviar</span>
+      </button>
+      <button class="nav-btn" data-tab="goals" onclick="switchTab('goals')">
+        <span>◎</span><span>Alcancía</span>
+      </button>
+      <button class="nav-btn" data-tab="card" onclick="switchTab('card')">
+        <span>▣</span><span>Tarjeta</span>
+      </button>
+    </nav>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import {
-      getFirestore, doc, getDoc, setDoc
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, arrayUnion
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
+    // ========= CONFIGURACIÓN DE BREVO =========
+    const BREVO_API_KEY = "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";
+    const BREVO_SENDER_EMAIL = "lukabanksas@gmail.com";
+    const BREVO_SENDER_NAME = "LUKA";
+
+    // ========= CONFIGURACIÓN DE FIREBASE =========
     const firebaseConfig = {
-      apiKey: "AIzaSyB6Jj3SLC5I0seRbGvXXAHau0nWRnsj98U",
+      apiKey: "AIzaSyDummyReplaceIfNeeded",
       authDomain: "uraniumsh.firebaseapp.com",
       projectId: "uraniumsh",
       storageBucket: "uraniumsh.firebasestorage.app",
-      messagingSenderId: "401612582595",
-      appId: "1:401612582595:web:fa9611083116e7038dfc76"
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:uraniumsh"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    let currentPhone = '';
     let currentUser = null;
-    let enteredPin = '';
-    let hideBalance = false;
+    let pendingAuthPhone = null;
+    let pendingAuthMode = null;
+    let pendingRegData = null;
     let showCardData = false;
-    let colchonMode = 'in';
-    let alcanciaMode = 'in';
-    let activeMetaId = null;
-    let atmInterval = null;
 
-    function generateCard() {
-      const p1 = '4915';
-      const p2 = String(Math.floor(1000 + Math.random() * 9000));
-      const p3 = String(Math.floor(1000 + Math.random() * 9000));
-      const p4 = String(Math.floor(1000 + Math.random() * 9000));
-      const mm = String(Math.floor(1 + Math.random() * 12)).padStart(2, '0');
-      const yy = '30';
-      const cvv = String(Math.floor(100 + Math.random() * 900));
-      return {
-        number: `${p1}${p2}${p3}${p4}`,
-        exp: `${mm}/${yy}`,
-        cvv,
-        frozen: false
-      };
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => "$" + Number(n || 0).toLocaleString("es-CO");
+
+    function toast(msg, type = "") {
+      const el = $("toast");
+      el.textContent = msg;
+      el.className = "toast " + type;
+      setTimeout(() => el.classList.add("hidden"), 3200);
     }
 
-    function formatCardNumber(num, masked = false) {
-      if (!num || num.length !== 16) return '•••• •••• •••• 0000';
-      if (masked) return `•••• •••• •••• ${num.slice(12)}`;
-      return num.match(/.{1,4}/g).join(' ');
-    }
-
-    async function fetchAccount(phone) {
-      try {
-        const snap = await getDoc(doc(db, 'accounts', phone));
-        if (snap.exists()) return snap.data();
-        return null;
-      } catch (err) {
-        console.error(err);
-        showToast('ERROR DE CONEXIÓN');
-        return null;
-      }
-    }
-
-    async function saveAccount(phone, data) {
-      try {
-        await setDoc(doc(db, 'accounts', phone), data);
-      } catch (err) {
-        console.error(err);
-        showToast('ERROR AL GUARDAR');
-      }
-    }
-
-    function formatMoney(num) {
-      return '$' + Number(num || 0).toFixed(2);
-    }
-
-    function formatShortMoney(num) {
-      const n = Number(num || 0);
-      return Number.isInteger(n) ? '$' + n : '$' + n.toFixed(2);
-    }
-
-    function formatPhoneDisplay(raw) {
-      const d = raw.replace(/\D/g, '').slice(0, 10);
-      if (d.length <= 3) return d;
-      if (d.length <= 6) return d.slice(0, 3) + ' ' + d.slice(3);
-      return d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6);
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), 2600);
-    }
-
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      const lockScroll = (id === 'screen-phone' || id === 'screen-pin');
-      document.documentElement.classList.toggle('no-scroll', lockScroll);
-      document.body.classList.toggle('no-scroll', lockScroll);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    showScreen('screen-phone');
-
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-      renderDashboard();
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    const phoneInput = document.getElementById('phone-input');
-    phoneInput.addEventListener('input', () => {
-      phoneInput.value = formatPhoneDisplay(phoneInput.value);
-      document.getElementById('phone-error').classList.remove('show');
-    });
-
-    document.getElementById('btn-continue-phone').addEventListener('click', async () => {
-      const digits = phoneInput.value.replace(/\D/g, '');
-      if (digits.length !== 10) {
-        document.getElementById('phone-error').classList.add('show');
-        return;
-      }
-      const btn = document.getElementById('btn-continue-phone');
-      btn.disabled = true;
-      btn.textContent = 'CARGANDO...';
-      currentPhone = digits;
-      const existing = await fetchAccount(currentPhone);
-      btn.disabled = false;
-      btn.textContent = 'CONTINUAR';
-
-      if (existing) {
-        currentUser = existing;
-        enteredPin = '';
-        renderPinDots();
-        document.getElementById('pin-error').classList.remove('show');
-        document.getElementById('pin-phone-label').textContent = '+57 ' + formatPhoneDisplay(currentPhone);
-        showScreen('screen-pin');
-      } else {
-        document.getElementById('reg-phone-label').textContent = '+57 ' + formatPhoneDisplay(currentPhone);
-        document.getElementById('reg-error').classList.remove('show');
-        showScreen('screen-register');
-      }
-    });
-
-    document.getElementById('btn-back-from-reg').addEventListener('click', () => showScreen('screen-phone'));
-    document.getElementById('btn-back-from-pin').addEventListener('click', () => showScreen('screen-phone'));
-
-    document.getElementById('register-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('reg-name').value.trim();
-      const email = document.getElementById('reg-email').value.trim();
-      const pin = document.getElementById('reg-pin').value.replace(/\D/g, '');
-      if (!name || !email.includes('@') || pin.length !== 4) {
-        document.getElementById('reg-error').classList.add('show');
-        return;
-      }
-      const newUser = {
-        name,
-        email,
-        pin,
-        balance: 0,
-        colchon: 0,
-        colchonLocked: false,
-        card: generateCard(),
-        metas: [],
-        movements: []
-      };
-      const btn = document.getElementById('btn-submit-reg');
-      btn.disabled = true;
-      btn.textContent = 'CREANDO...';
-      await saveAccount(currentPhone, newUser);
-      btn.disabled = false;
-      btn.textContent = 'CREAR CUENTA';
-      currentUser = newUser;
-      document.getElementById('register-form').reset();
-      renderDashboard();
-      showScreen('screen-dashboard');
-      showToast('CUENTA CREADA');
-    });
-
-    function renderPinDots(isError = false) {
-      document.querySelectorAll('#pin-dots .pin-dot').forEach((d, idx) => {
-        d.classList.toggle('filled', idx < enteredPin.length);
-        d.classList.toggle('error', isError);
+    function nowStr() {
+      return new Date().toLocaleString("es-CO", {
+        day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
       });
     }
 
-    document.getElementById('keypad').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-key]');
-      if (!btn) return;
-      const key = btn.dataset.key;
-      document.getElementById('pin-error').classList.remove('show');
-      if (key === 'clear') { enteredPin = ''; renderPinDots(); return; }
-      if (key === 'del') { enteredPin = enteredPin.slice(0, -1); renderPinDots(); return; }
-      if (enteredPin.length < 4) { enteredPin += key; renderPinDots(); }
-      if (enteredPin.length === 4) {
-        if (currentUser && currentUser.pin === enteredPin) {
-          if (!currentUser.card) {
-            currentUser.card = generateCard();
-            saveAccount(currentPhone, currentUser);
-          }
-          renderDashboard();
-          showScreen('screen-dashboard');
-        } else {
-          renderPinDots(true);
-          document.getElementById('pin-error').classList.add('show');
-          setTimeout(() => { enteredPin = ''; renderPinDots(); }, 550);
-        }
-      }
-    });
-
-    function getAlcanciaTotals(user) {
-      const metas = Array.isArray(user.metas) ? user.metas : [];
-      const saved = metas.reduce((acc, m) => acc + Number(m.saved || 0), 0);
-      const goal = metas.reduce((acc, m) => acc + Number(m.goal || 0), 0);
-      return { saved, goal, metas };
+    function gen6() {
+      return String(Math.floor(100000 + Math.random() * 900000));
     }
 
-    function renderDashboard() {
+    function generateCardNumber() {
+      let s = "4532";
+      for (let i = 0; i < 12; i++) s += Math.floor(Math.random() * 10);
+      return s;
+    }
+
+    function formatCardNum(num) {
+      return num.replace(/(\d{4})(?=\d)/g, "$1 ");
+    }
+
+    async function sendOtpEmail(toEmail, toName, code) {
+      const html = `
+        <div style="font-family:sans-serif;max-width:460px;margin:auto;border:1px solid #DCE4E7;border-radius:16px;padding:28px;background:#FFFFFF;">
+          <div style="font-size:22px;font-weight:800;letter-spacing:2px;color:#0F4C5C;margin-bottom:12px;">LUKA</div>
+          <p style="font-size:15px;color:#0B1B20;margin:0 0 16px;">Hola <strong>${toName}</strong>, usa este código de un solo uso para ingresar a tu cuenta:</p>
+          <div style="background:#E6F0F2;color:#0F4C5C;font-size:32px;font-weight:800;letter-spacing:8px;text-align:center;padding:18px;border-radius:12px;margin-bottom:16px;">
+            ${code}
+          </div>
+          <p style="font-size:12px;color:#5C6F75;margin:0;">Este código vence en 5 minutos. Si no fuiste tú, ignora este correo.</p>
+        </div>
+      `;
+
+      const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          "accept": "application/json",
+          "api-key": BREVO_API_KEY,
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          sender: { name: BREVO_SENDER_NAME, email: BREVO_SENDER_EMAIL },
+          to: [{ email: toEmail, name: toName }],
+          subject: `${code} es tu código de acceso LUKA`,
+          htmlContent: html
+        })
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || "Error al enviar correo con Brevo");
+      }
+    }
+
+    async function createAndSendOtp(phone, email, name) {
+      const code = gen6();
+      await setDoc(doc(db, "otp_codes", phone), {
+        code,
+        email,
+        expiresAt: Date.now() + 5 * 60 * 1000,
+        used: false
+      });
+      await sendOtpEmail(email, name, code);
+    }
+
+    $("btn-check-phone").onclick = async () => {
+      const phone = $("auth-phone").value.trim();
+      if (!/^\d{10}$/.test(phone)) return toast("Ingresa un número de 10 dígitos", "error");
+
+      pendingAuthPhone = phone;
+      $("btn-check-phone").disabled = true;
+      try {
+        const snap = await getDoc(doc(db, "accounts", phone));
+        if (snap.exists()) {
+          const data = snap.data();
+          pendingAuthMode = "login";
+          await createAndSendOtp(phone, data.email, data.name);
+          $("otp-email-label").textContent = data.email;
+          $("auth-step-phone").classList.add("hidden");
+          $("auth-step-otp").classList.remove("hidden");
+          toast("Código enviado a tu correo", "success");
+        } else {
+          pendingAuthMode = "register";
+          $("auth-step-phone").classList.add("hidden");
+          $("auth-step-register").classList.remove("hidden");
+        }
+      } catch (e) {
+        toast("Error: " + e.message, "error");
+      } finally {
+        $("btn-check-phone").disabled = false;
+      }
+    };
+
+    $("btn-back-phone-1").onclick = () => {
+      $("auth-step-register").classList.add("hidden");
+      $("auth-step-phone").classList.remove("hidden");
+    };
+
+    $("btn-send-reg-otp").onclick = async () => {
+      const name = $("reg-name").value.trim();
+      const email = $("reg-email").value.trim();
+      if (!name || !email.includes("@")) return toast("Completa nombre y correo válido", "error");
+
+      pendingRegData = { name, email };
+      $("btn-send-reg-otp").disabled = true;
+      try {
+        await createAndSendOtp(pendingAuthPhone, email, name);
+        $("otp-email-label").textContent = email;
+        $("auth-step-register").classList.add("hidden");
+        $("auth-step-otp").classList.remove("hidden");
+        toast("Código enviado a tu correo", "success");
+      } catch (e) {
+        toast("Error enviando OTP: " + e.message, "error");
+      } finally {
+        $("btn-send-reg-otp").disabled = false;
+      }
+    };
+
+    $("btn-resend-otp").onclick = async () => {
+      try {
+        const snap = await getDoc(doc(db, "accounts", pendingAuthPhone));
+        const email = snap.exists() ? snap.data().email : pendingRegData.email;
+        const name = snap.exists() ? snap.data().name : pendingRegData.name;
+        await createAndSendOtp(pendingAuthPhone, email, name);
+        toast("Nuevo código enviado", "success");
+      } catch (e) {
+        toast("Error al reenviar", "error");
+      }
+    };
+
+    $("btn-verify-otp").onclick = async () => {
+      const input = $("otp-input").value.trim();
+      if (input.length !== 6) return toast("Ingresa los 6 dígitos", "error");
+
+      try {
+        const otpRef = doc(db, "otp_codes", pendingAuthPhone);
+        const otpSnap = await getDoc(otpRef);
+        if (!otpSnap.exists()) return toast("Código no encontrado", "error");
+
+        const otp = otpSnap.data();
+        if (otp.used || Date.now() > otp.expiresAt) return toast("Código vencido o usado", "error");
+        if (otp.code !== input) return toast("Código incorrecto", "error");
+
+        await deleteDoc(otpRef);
+
+        const accRef = doc(db, "accounts", pendingAuthPhone);
+        if (pendingAuthMode === "register") {
+          const newAcc = {
+            phone: pendingAuthPhone,
+            name: pendingRegData.name,
+            email: pendingRegData.email,
+            balance: 0,
+            colchon: 0,
+            goals: [],
+            card: null,
+            transactions: [],
+            createdAt: Date.now()
+          };
+          await setDoc(accRef, newAcc);
+          currentUser = newAcc;
+        } else {
+          const accSnap = await getDoc(accRef);
+          currentUser = accSnap.data();
+        }
+
+        localStorage.setItem("luka_phone", currentUser.phone);
+        enterApp();
+      } catch (e) {
+        toast("Error verificando: " + e.message, "error");
+      }
+    };
+
+    $("btn-logout").onclick = () => {
+      localStorage.removeItem("luka_phone");
+      currentUser = null;
+      $("topbar").classList.add("hidden");
+      $("bottom-nav").classList.add("hidden");
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      $("screen-auth").classList.add("active");
+      $("auth-step-otp").classList.add("hidden");
+      $("auth-step-register").classList.add("hidden");
+      $("auth-step-phone").classList.remove("hidden");
+    };
+
+    window.switchTab = function(tab) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      $("screen-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      renderAll();
+    };
+
+    function enterApp() {
+      $("topbar").classList.remove("hidden");
+      $("bottom-nav").classList.remove("hidden");
+      switchTab("home");
+    }
+
+    async function refreshUser() {
+      const snap = await getDoc(doc(db, "accounts", currentUser.phone));
+      if (snap.exists()) currentUser = snap.data();
+      renderAll();
+    }
+
+    function renderAll() {
       if (!currentUser) return;
-      if (!Array.isArray(currentUser.metas)) currentUser.metas = [];
-      if (!currentUser.card) currentUser.card = generateCard();
+      $("home-balance").textContent = fmt(currentUser.balance);
+      $("home-user-sub").textContent = `${currentUser.name} · ${currentUser.phone}`;
+      $("home-colchon").textContent = fmt(currentUser.colchon);
 
-      const { saved, goal, metas } = getAlcanciaTotals(currentUser);
-      const ratioText = `${formatShortMoney(saved)} / ${formatShortMoney(goal)}`;
-
-      document.getElementById('dash-user-name').textContent = currentUser.name;
-      document.getElementById('dash-balance').textContent = hideBalance ? '••••' : formatMoney(currentUser.balance);
-      document.getElementById('dash-colchon').textContent = hideBalance ? '••••' : formatMoney(currentUser.colchon);
-      document.getElementById('dash-alcancia').textContent = hideBalance ? '••••' : ratioText;
-      document.getElementById('btn-toggle-balance').textContent = hideBalance ? 'MOSTRAR' : 'OCULTAR';
-
-      // Tarjeta Virtual
-      const c = currentUser.card;
-      document.getElementById('vcard-banner-last4').textContent = formatCardNumber(c.number, true);
-      const bStatus = document.getElementById('vcard-banner-status');
-      const mStatus = document.getElementById('vcard-modal-status');
-      bStatus.textContent = c.frozen ? 'CONGELADA' : 'ACTIVA';
-      mStatus.textContent = c.frozen ? 'CONGELADA' : 'ACTIVA';
-      bStatus.classList.toggle('frozen', !!c.frozen);
-      mStatus.classList.toggle('frozen', !!c.frozen);
-      document.getElementById('vcard-visual').classList.toggle('frozen', !!c.frozen);
-      document.getElementById('vcard-number').textContent = formatCardNumber(c.number, !showCardData);
-      document.getElementById('vcard-holder').textContent = currentUser.name;
-      document.getElementById('vcard-exp').textContent = showCardData ? c.exp : '••/••';
-      document.getElementById('vcard-cvv').textContent = showCardData ? c.cvv : '•••';
-      document.getElementById('btn-toggle-card-data').textContent = showCardData ? 'OCULTAR DATOS' : 'VER DATOS';
-      document.getElementById('card-freeze-title').textContent = c.frozen ? 'TARJETA CONGELADA' : 'TARJETA ACTIVA';
-      document.getElementById('card-freeze-sub').textContent = c.frozen ? 'COMPRAS EN LÍNEA BLOQUEADAS' : 'LISTA PARA COMPRAS EN LÍNEA';
-      document.getElementById('btn-toggle-freeze').textContent = c.frozen ? 'DESCONGELAR' : 'CONGELAR';
-
-      // Colchón
-      document.getElementById('colchon-modal-val').textContent = formatMoney(currentUser.colchon);
-      document.getElementById('lock-status-title').textContent = currentUser.colchonLocked ? 'CANDADO CERRADO' : 'CANDADO ABIERTO';
-      document.getElementById('lock-status-sub').textContent = currentUser.colchonLocked ? 'NO PUEDES RETIRAR MIENTRAS ESTÉ BLOQUEADO' : 'PUEDES RETIRAR CUANDO QUIERAS';
-      document.getElementById('btn-toggle-lock').textContent = currentUser.colchonLocked ? 'DESBLOQUEAR' : 'BLOQUEAR';
-
-      // Alcancía
-      const pct = goal > 0 ? Math.min(100, Math.round((saved / goal) * 100)) : 0;
-      document.getElementById('alcancia-total-ratio').textContent = ratioText;
-      document.getElementById('alcancia-pct-display').textContent = pct + '%';
-      document.getElementById('alcancia-progress-fill').style.width = pct + '%';
-
-      const metasList = document.getElementById('metas-list');
-      if (metas.length === 0) {
-        metasList.innerHTML = '<div class="empty-state">SIN METAS AÚN. CREA TU PRIMERA META ABAJO.</div>';
-        document.getElementById('meta-move-box').style.display = 'none';
+      if (!currentUser.card) {
+        $("home-card-pill").textContent = "SIN ACTIVAR";
+        $("home-card-pill").className = "pill pill-muted";
+        $("home-card-sub").textContent = "Desactivada por defecto · Actívala si la necesitas";
       } else {
-        metasList.innerHTML = metas.map(m => {
-          const mpct = m.goal > 0 ? Math.min(100, Math.round((m.saved / m.goal) * 100)) : 0;
-          return `
-            <div class="meta-item">
-              <div class="meta-item-top">
-                <span class="meta-item-name">${m.name}</span>
-                <div class="meta-item-actions">
-                  <button type="button" class="mini-btn" data-move-meta="${m.id}">MOVER</button>
-                  <button type="button" class="mini-btn" data-edit-meta="${m.id}">EDITAR</button>
-                  <button type="button" class="mini-btn danger" data-del-meta="${m.id}">×</button>
+        const frozen = currentUser.card.frozen;
+        $("home-card-pill").textContent = frozen ? "CONGELADA" : "ACTIVA";
+        $("home-card-pill").className = frozen ? "pill pill-danger" : "pill";
+        $("home-card-sub").textContent = `•••• ${currentUser.card.number.slice(-4)} · Toca para administrar`;
+      }
+
+      const txs = (currentUser.transactions || []).slice().reverse().slice(0, 12);
+      $("home-tx-list").innerHTML = txs.length
+        ? txs.map(t => `
+            <div class="tx-item">
+              <div>
+                <div class="tx-title">${t.title}</div>
+                <div class="tx-date">${t.date}</div>
+              </div>
+              <div class="tx-amount ${t.type === 'in' ? 'tx-in' : 'tx-out'}">
+                ${t.type === 'in' ? '+' : '-'}${fmt(t.amount)}
+              </div>
+            </div>
+          `).join("")
+        : `<div style="padding:14px 0; text-align:center; font-size:12px; font-weight:700; color:var(--muted);">Sin movimientos todavía</div>`;
+
+      const goals = currentUser.goals || [];
+      const savedTotal = goals.reduce((a, g) => a + Number(g.saved || 0), 0);
+      const targetTotal = goals.reduce((a, g) => a + Number(g.target || 0), 0);
+      $("goals-total-pill").textContent = `${fmt(savedTotal)} / ${fmt(targetTotal)}`;
+
+      $("goals-list").innerHTML = goals.length
+        ? goals.map((g, i) => {
+            const pct = Math.min(100, Math.round((g.saved / g.target) * 100));
+            return `
+              <div class="card-box">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="font-size:14px; font-weight:800; text-transform:uppercase;">${g.name}</div>
+                  <div class="pill">${pct}%</div>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:10px;">
+                  ${fmt(g.saved)} de ${fmt(g.target)}
+                </div>
+                <div class="row-2">
+                  <button class="btn btn-soft" onclick="addMoneyToGoal(${i})">Meter plata</button>
+                  <button class="btn btn-danger" onclick="deleteGoal(${i})">Eliminar</button>
                 </div>
               </div>
-              <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums;">
-                <span>${formatShortMoney(m.saved)} / ${formatShortMoney(m.goal)}</span>
-                <span>${mpct}%</span>
-              </div>
-              <div class="progress-track" style="height:8px; margin:6px 0 0;">
-                <div class="progress-fill" style="width:${mpct}%;"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
+            `;
+          }).join("")
+        : `<div class="card-box" style="text-align:center; color:var(--muted); font-size:13px; font-weight:600;">No tienes metas creadas. Empieza en $0 / $0.</div>`;
 
-      // Movimientos
-      const list = document.getElementById('movements-list');
-      if (!currentUser.movements || currentUser.movements.length === 0) {
-        list.innerHTML = '<div class="empty-state">SIN MOVIMIENTOS AÚN</div>';
+      if (!currentUser.card) {
+        $("card-inactive-view").classList.remove("hidden");
+        $("card-active-view").classList.add("hidden");
+        if (!$("card-form-holder").value) {
+          $("card-form-holder").value = currentUser.name.toUpperCase();
+        }
       } else {
-        list.innerHTML = currentUser.movements.map(m => `
-          <div class="mov-item">
-            <div class="mov-left">
-              <span class="mov-title">${m.title}</span>
-              <span class="mov-meta">${m.meta}</span>
-            </div>
-            <span class="mov-amount ${m.type}">${m.type === 'in' ? '+' : '-'}${formatMoney(m.amount)}</span>
-          </div>
-        `).join('');
+        $("card-inactive-view").classList.add("hidden");
+        $("card-active-view").classList.remove("hidden");
+        const c = currentUser.card;
+        $("plastic-card-el").classList.toggle("frozen", !!c.frozen);
+        $("card-status-badge").textContent = c.frozen ? "CONGELADA" : "ACTIVA";
+        $("card-number-display").textContent = showCardData
+          ? formatCardNum(c.number)
+          : `•••• •••• •••• ${c.number.slice(-4)}`;
+        $("card-holder-display").textContent = c.holder;
+        $("card-exp-display").textContent = showCardData ? c.exp : "--/--";
+        $("card-cvv-display").textContent = showCardData ? c.cvv : "•••";
+        $("btn-toggle-card-data").textContent = showCardData ? "Ocultar datos" : "Ver datos";
+        $("btn-freeze-card").textContent = c.frozen ? "Descongelar tarjeta" : "Congelar tarjeta";
       }
     }
 
-    document.getElementById('btn-toggle-balance').addEventListener('click', () => {
-      hideBalance = !hideBalance;
-      renderDashboard();
-    });
+    window.openColchonPrompt = async () => {
+      const val = Number(prompt("¿Cuánto quieres mover al Colchón? (positivo para guardar, negativo para sacar)"));
+      if (!val || isNaN(val)) return;
+      if (val > 0 && val > currentUser.balance) return toast("Saldo insuficiente", "error");
+      if (val < 0 && Math.abs(val) > currentUser.colchon) return toast("No hay suficiente en Colchón", "error");
 
-    document.getElementById('btn-logout').addEventListener('click', () => {
-      currentPhone = '';
-      currentUser = null;
-      enteredPin = '';
-      showCardData = false;
-      phoneInput.value = '';
-      showScreen('screen-phone');
-    });
-
-    document.querySelectorAll('[data-modal]').forEach(btn => {
-      btn.addEventListener('click', () => openModal(btn.dataset.modal));
-    });
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
-    });
-    document.querySelectorAll('.modal-backdrop').forEach(bd => {
-      bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
-    });
-    document.querySelectorAll('[data-fill]').forEach(btn => {
-      btn.addEventListener('click', () => { document.getElementById(btn.dataset.fill).value = btn.dataset.val; });
-    });
-
-    // Tarjeta Virtual eventos
-    document.getElementById('btn-toggle-card-data').addEventListener('click', () => {
-      showCardData = !showCardData;
-      renderDashboard();
-    });
-    document.getElementById('btn-copy-card').addEventListener('click', () => {
-      if (!currentUser || !currentUser.card) return;
-      navigator.clipboard.writeText(currentUser.card.number).then(() => {
-        showToast('NÚMERO COPIADO');
-      }).catch(() => showToast('NO SE PUDO COPIAR'));
-    });
-    document.getElementById('btn-toggle-freeze').addEventListener('click', async () => {
-      currentUser.card.frozen = !currentUser.card.frozen;
-      await saveAccount(currentPhone, currentUser);
-      renderDashboard();
-      showToast(currentUser.card.frozen ? 'TARJETA CONGELADA' : 'TARJETA ACTIVADA');
-    });
-    document.getElementById('form-card-pay').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (currentUser.card.frozen) { showToast('TARJETA CONGELADA'); return; }
-      const merchant = document.getElementById('card-pay-merchant').value.trim().toUpperCase();
-      const amount = parseFloat(document.getElementById('card-pay-amount').value);
-      if (!merchant || isNaN(amount) || amount <= 0) { showToast('DATOS INVÁLIDOS'); return; }
-      if (amount > currentUser.balance) { showToast('SALDO INSUFICIENTE'); return; }
-
-      currentUser.balance = +(currentUser.balance - amount).toFixed(2);
-      currentUser.movements.unshift({
-        title: 'COMPRA: ' + merchant,
-        meta: 'TARJETA VIRTUAL',
-        amount,
-        type: 'out'
+      await updateDoc(doc(db, "accounts", currentUser.phone), {
+        balance: currentUser.balance - val,
+        colchon: currentUser.colchon + val,
+        transactions: arrayUnion({
+          title: val > 0 ? "ABONO A COLCHÓN" : "RETIRO DE COLCHÓN",
+          amount: Math.abs(val),
+          type: val > 0 ? "out" : "in",
+          date: nowStr()
+        })
       });
-      await saveAccount(currentPhone, currentUser);
-      renderDashboard();
-      document.getElementById('form-card-pay').reset();
-      showToast('COMPRA APROBADA');
-    });
+      await refreshUser();
+      toast("Colchón actualizado", "success");
+    };
 
-    // Enviar plata (real entre cuentas en Firestore)
-    document.getElementById('form-send').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const to = document.getElementById('send-to').value.replace(/\D/g, '');
-      const amount = parseFloat(document.getElementById('send-amount').value);
-      const note = document.getElementById('send-note').value.trim();
+    $("btn-send-money").onclick = async () => {
+      const to = $("send-phone").value.trim();
+      const amount = Number($("send-amount").value);
+      if (!/^\d{10}$/.test(to) || to === currentUser.phone) return toast("Número destino inválido", "error");
+      if (!amount || amount <= 0 || amount > currentUser.balance) return toast("Monto inválido o sin saldo", "error");
 
-      if (to.length !== 10 || isNaN(amount) || amount <= 0) { showToast('DATOS INVÁLIDOS'); return; }
-      if (to === currentPhone) { showToast('NO PUEDES ENVIARTE A TI MISMO'); return; }
-      if (amount > currentUser.balance) { showToast('SALDO INSUFICIENTE'); return; }
+      const destRef = doc(db, "accounts", to);
+      const destSnap = await getDoc(destRef);
+      if (!destSnap.exists()) return toast("El destinatario no tiene cuenta LUKA", "error");
 
-      currentUser.balance = +(currentUser.balance - amount).toFixed(2);
-      currentUser.movements.unshift({ title: 'ENVÍO A ' + to, meta: note || 'TRANSFERENCIA', amount, type: 'out' });
-      await saveAccount(currentPhone, currentUser);
+      const dest = destSnap.data();
+      await updateDoc(doc(db, "accounts", currentUser.phone), {
+        balance: currentUser.balance - amount,
+        transactions: arrayUnion({ title: `ENVÍO A ${to}`, amount, type: "out", date: nowStr() })
+      });
+      await updateDoc(destRef, {
+        balance: (dest.balance || 0) + amount,
+        transactions: arrayUnion({ title: `RECIBIDO DE ${currentUser.phone}`, amount, type: "in", date: nowStr() })
+      });
 
-      const recipient = await fetchAccount(to);
-      if (recipient) {
-        recipient.balance = +(Number(recipient.balance || 0) + amount).toFixed(2);
-        recipient.movements = Array.isArray(recipient.movements) ? recipient.movements : [];
-        recipient.movements.unshift({ title: 'RECIBIDO DE ' + currentPhone, meta: note || 'TRANSFERENCIA', amount, type: 'in' });
-        await saveAccount(to, recipient);
+      $("send-phone").value = "";
+      $("send-amount").value = "";
+      await refreshUser();
+      toast("Envío exitoso", "success");
+    };
+
+    $("btn-gen-withdraw").onclick = async () => {
+      const amount = Number($("withdraw-amount").value);
+      if (!amount || amount < 10000 || amount > currentUser.balance) return toast("Monto mínimo $10.000 o sin saldo", "error");
+      const code = gen6();
+      await updateDoc(doc(db, "accounts", currentUser.phone), {
+        balance: currentUser.balance - amount,
+        transactions: arrayUnion({ title: `RETIRO CÓDIGO ${code}`, amount, type: "out", date: nowStr() })
+      });
+      $("withdraw-code").textContent = code;
+      $("withdraw-code-box").classList.remove("hidden");
+      await refreshUser();
+      toast("Código de retiro generado", "success");
+    };
+
+    $("btn-add-goal").onclick = async () => {
+      const name = $("goal-name").value.trim();
+      const target = Number($("goal-target").value);
+      if (!name || !target || target <= 0) return toast("Completa nombre y objetivo", "error");
+
+      const goals = [...(currentUser.goals || []), { name, target, saved: 0 }];
+      await updateDoc(doc(db, "accounts", currentUser.phone), { goals });
+      $("goal-name").value = "";
+      $("goal-target").value = "";
+      await refreshUser();
+      toast("Meta creada", "success");
+    };
+
+    window.addMoneyToGoal = async (idx) => {
+      const val = Number(prompt("¿Cuánto deseas abonar a esta meta?"));
+      if (!val || val <= 0 || val > currentUser.balance) return toast("Monto inválido o sin saldo", "error");
+      const goals = [...currentUser.goals];
+      goals[idx].saved += val;
+      await updateDoc(doc(db, "accounts", currentUser.phone), {
+        balance: currentUser.balance - val,
+        goals,
+        transactions: arrayUnion({ title: `META: ${goals[idx].name}`, amount: val, type: "out", date: nowStr() })
+      });
+      await refreshUser();
+      toast("Abono realizado", "success");
+    };
+
+    window.deleteGoal = async (idx) => {
+      const goals = [...currentUser.goals];
+      const refund = goals[idx].saved || 0;
+      goals.splice(idx, 1);
+      await updateDoc(doc(db, "accounts", currentUser.phone), {
+        balance: currentUser.balance + refund,
+        goals
+      });
+      await refreshUser();
+      toast("Meta eliminada", "success");
+    };
+
+    $("btn-activate-card").onclick = async () => {
+      const holder = $("card-form-holder").value.trim().toUpperCase();
+      const docType = $("card-form-doctype").value;
+      const docNum = $("card-form-docnum").value.trim();
+      const birth = $("card-form-birth").value;
+      const address = $("card-form-address").value.trim();
+      const pin = $("card-form-pin").value.trim();
+      const terms = $("card-form-terms").checked;
+
+      if (!holder || !docNum || !birth || !address || !/^\d{4}$/.test(pin) || !terms) {
+        return toast("Completa todos los datos y acepta términos", "error");
       }
 
-      renderDashboard();
-      document.getElementById('form-send').reset();
-      closeModal('modal-send');
-      showToast('ENVÍO EXITOSO');
-    });
+      const now = new Date();
+      const exp = `${String(now.getMonth() + 1).padStart(2, "0")}/${String((now.getFullYear() + 4) % 100).padStart(2, "0")}`;
+      const card = {
+        number: generateCardNumber(),
+        exp,
+        cvv: String(Math.floor(100 + Math.random() * 900)),
+        holder,
+        docType,
+        docNum,
+        birth,
+        address,
+        pin,
+        frozen: false,
+        activatedAt: nowStr()
+      };
 
-    // Retirar cajero
-    document.getElementById('form-withdraw').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const amount = parseFloat(document.getElementById('withdraw-amount').value);
-      if (isNaN(amount) || amount <= 0) { showToast('MONTO INVÁLIDO'); return; }
-      if (amount > currentUser.balance) { showToast('SALDO INSUFICIENTE'); return; }
+      await updateDoc(doc(db, "accounts", currentUser.phone), { card });
+      await refreshUser();
+      toast("¡Tarjeta Virtual activada!", "success");
+    };
 
-      currentUser.balance = +(currentUser.balance - amount).toFixed(2);
-      currentUser.movements.unshift({ title: 'RETIRO EN CAJERO', meta: 'CÓDIGO TEMPORAL', amount, type: 'out' });
-      await saveAccount(currentPhone, currentUser);
-      renderDashboard();
+    $("btn-toggle-card-data").onclick = () => {
+      showCardData = !showCardData;
+      renderAll();
+    };
 
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById('atm-code-val').textContent = code;
-      document.getElementById('atm-code-container').style.display = 'block';
-      let secs = 1800;
-      clearInterval(atmInterval);
-      atmInterval = setInterval(() => {
-        secs--;
-        if (secs <= 0) { clearInterval(atmInterval); document.getElementById('atm-timer').textContent = 'CÓDIGO VENCIDO'; return; }
-        const m = String(Math.floor(secs / 60)).padStart(2, '0');
-        const s = String(secs % 60).padStart(2, '0');
-        document.getElementById('atm-timer').textContent = `VENCE EN ${m}:${s}`;
-      }, 1000);
-      showToast('CÓDIGO GENERADO');
-    });
+    $("btn-copy-card").onclick = () => {
+      if (!currentUser.card) return;
+      navigator.clipboard?.writeText(currentUser.card.number);
+      toast("Número copiado", "success");
+    };
 
-    // Colchón
-    document.getElementById('seg-colchon-in').addEventListener('click', () => {
-      colchonMode = 'in';
-      document.getElementById('seg-colchon-in').classList.add('active');
-      document.getElementById('seg-colchon-out').classList.remove('active');
-      document.getElementById('btn-colchon-submit').textContent = 'GUARDAR EN COLCHÓN';
-    });
-    document.getElementById('seg-colchon-out').addEventListener('click', () => {
-      colchonMode = 'out';
-      document.getElementById('seg-colchon-out').classList.add('active');
-      document.getElementById('seg-colchon-in').classList.remove('active');
-      document.getElementById('btn-colchon-submit').textContent = 'SACAR DEL COLCHÓN';
-    });
-    document.getElementById('btn-toggle-lock').addEventListener('click', async () => {
-      currentUser.colchonLocked = !currentUser.colchonLocked;
-      await saveAccount(currentPhone, currentUser);
-      renderDashboard();
-      showToast(currentUser.colchonLocked ? 'COLCHÓN BLOQUEADO' : 'COLCHÓN DESBLOQUEADO');
-    });
-    document.getElementById('form-colchon').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const amount = parseFloat(document.getElementById('colchon-amount').value);
-      if (isNaN(amount) || amount <= 0) return;
+    $("btn-freeze-card").onclick = async () => {
+      if (!currentUser.card) return;
+      const card = { ...currentUser.card, frozen: !currentUser.card.frozen };
+      await updateDoc(doc(db, "accounts", currentUser.phone), { card });
+      await refreshUser();
+      toast(card.frozen ? "Tarjeta congelada" : "Tarjeta descongelada", "success");
+    };
 
-      if (colchonMode === 'in') {
-        if (amount > currentUser.balance) { showToast('SALDO INSUFICIENTE'); return; }
-        currentUser.balance = +(currentUser.balance - amount).toFixed(2);
-        currentUser.colchon = +(currentUser.colchon + amount).toFixed(2);
-        currentUser.movements.unshift({ title: 'GUARDADO EN COLCHÓN', meta: 'AHORRO', amount, type: 'out' });
-      } else {
-        if (currentUser.colchonLocked) { showToast('COLCHÓN BLOQUEADO'); return; }
-        if (amount > currentUser.colchon) { showToast('FONDOS INSUFICIENTES'); return; }
-        currentUser.colchon = +(currentUser.colchon - amount).toFixed(2);
-        currentUser.balance = +(currentUser.balance + amount).toFixed(2);
-        currentUser.movements.unshift({ title: 'RETIRO DE COLCHÓN', meta: 'DISPONIBLE', amount, type: 'in' });
-      }
-      await saveAccount(currentPhone, currentUser);
-      renderDashboard();
-      document.getElementById('form-colchon').reset();
-      showToast('COLCHÓN ACTUALIZADO');
-    });
-
-    // Alcancía multi-meta
-    document.getElementById('metas-list').addEventListener('click', async (e) => {
-      const moveId = e.target.dataset.moveMeta;
-      const editId = e.target.dataset.editMeta;
-      const delId = e.target.dataset.delMeta;
-
-      if (moveId) {
-        const meta = currentUser.metas.find(m => m.id === moveId);
-        if (!meta) return;
-        activeMetaId = moveId;
-        document.getElementById('meta-move-title').textContent = 'MOVER EN: ' + meta.name;
-        document.getElementById('meta-move-box').style.display = 'block';
-      }
-      if (editId) {
-        const meta = currentUser.metas.find(m => m.id === editId);
-        if (!meta) return;
-        document.getElementById('meta-edit-id').value = meta.id;
-        document.getElementById('meta-name-input').value = meta.name;
-        document.getElementById('meta-goal-input').value = meta.goal;
-        document.getElementById('meta-form-title').textContent = 'EDITAR META';
-        document.getElementById('btn-save-meta').textContent = 'GUARDAR CAMBIOS';
-        document.getElementById('btn-cancel-edit-meta').style.display = 'inline-flex';
-      }
-      if (delId) {
-        const meta = currentUser.metas.find(m => m.id === delId);
-        if (!meta) return;
-        if (meta.saved > 0) {
-          currentUser.balance = +(currentUser.balance + meta.saved).toFixed(2);
-          currentUser.movements.unshift({ title: 'CIERRE META: ' + meta.name, meta: 'DEVUELTO A DISPONIBLE', amount: meta.saved, type: 'in' });
+    const savedPhone = localStorage.getItem("luka_phone");
+    if (savedPhone) {
+      getDoc(doc(db, "accounts", savedPhone)).then(snap => {
+        if (snap.exists()) {
+          currentUser = snap.data();
+          enterApp();
         }
-        currentUser.metas = currentUser.metas.filter(m => m.id !== delId);
-        if (activeMetaId === delId) {
-          activeMetaId = null;
-          document.getElementById('meta-move-box').style.display = 'none';
-        }
-        await saveAccount(currentPhone, currentUser);
-        renderDashboard();
-        showToast('META ELIMINADA');
-      }
-    });
-
-    document.getElementById('btn-cancel-edit-meta').addEventListener('click', () => {
-      document.getElementById('meta-edit-id').value = '';
-      document.getElementById('meta-name-input').value = '';
-      document.getElementById('meta-goal-input').value = '';
-      document.getElementById('meta-form-title').textContent = 'NUEVA META';
-      document.getElementById('btn-save-meta').textContent = 'AGREGAR META';
-      document.getElementById('btn-cancel-edit-meta').style.display = 'none';
-    });
-
-    document.getElementById('btn-save-meta').addEventListener('click', async () => {
-      const editId = document.getElementById('meta-edit-id').value;
-      const name = document.getElementById('meta-name-input').value.trim().toUpperCase();
-      const goal = parseFloat(document.getElementById('meta-goal-input').value);
-      if (!name || isNaN(goal) || goal <= 0) { showToast('COMPLETA NOMBRE Y MONTO'); return; }
-
-      if (editId) {
-        const meta = currentUser.metas.find(m => m.id === editId);
-        if (meta) { meta.name = name; meta.goal = goal; }
-        showToast('META ACTUALIZADA');
-      } else {
-        currentUser.metas.push({ id: String(Date.now()), name, goal, saved: 0 });
-        showToast('META AGREGADA');
-      }
-
-      document.getElementById('btn-cancel-edit-meta').click();
-      await saveAccount(currentPhone, currentUser);
-      renderDashboard();
-    });
-
-    document.getElementById('seg-alcancia-in').addEventListener('click', () => {
-      alcanciaMode = 'in';
-      document.getElementById('seg-alcancia-in').classList.add('active');
-      document.getElementById('seg-alcancia-out').classList.remove('active');
-      document.getElementById('btn-alcancia-submit').textContent = 'ABONAR A META';
-    });
-    document.getElementById('seg-alcancia-out').addEventListener('click', () => {
-      alcanciaMode = 'out';
-      document.getElementById('seg-alcancia-out').classList.add('active');
-      document.getElementById('seg-alcancia-in').classList.remove('active');
-      document.getElementById('btn-alcancia-submit').textContent = 'RETIRAR DE META';
-    });
-    document.getElementById('form-alcancia').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const meta = currentUser.metas.find(m => m.id === activeMetaId);
-      if (!meta) return;
-      const amount = parseFloat(document.getElementById('alcancia-amount').value);
-      if (isNaN(amount) || amount <= 0) return;
-
-      if (alcanciaMode === 'in') {
-        if (amount > currentUser.balance) { showToast('SALDO INSUFICIENTE'); return; }
-        currentUser.balance = +(currentUser.balance - amount).toFixed(2);
-        meta.saved = +(meta.saved + amount).toFixed(2);
-        currentUser.movements.unshift({ title: 'ABONO A ' + meta.name, meta: 'ALCANCÍA', amount, type: 'out' });
-      } else {
-        if (amount > meta.saved) { showToast('FONDOS INSUFICIENTES'); return; }
-        meta.saved = +(meta.saved - amount).toFixed(2);
-        currentUser.balance = +(currentUser.balance + amount).toFixed(2);
-        currentUser.movements.unshift({ title: 'RETIRO DE ' + meta.name, meta: 'DISPONIBLE', amount, type: 'in' });
-      }
-      await saveAccount(currentPhone, currentUser);
-      renderDashboard();
-      document.getElementById('form-alcancia').reset();
-      showToast('ALCANCÍA ACTUALIZADA');
-    });
+      });
+    }
   </script>
 </body>
 </html>
