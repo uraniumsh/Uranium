@@ -2052,11 +2052,48 @@
     </div>
   </div>
 
+    <!-- MODAL: NOTIFICACIÓN PUSH DE PAGO (MERCADO / COMERCIOS) -->
+  <div class="modal-backdrop" id="modal-push-pay">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">SOLICITUD DE PAGO</h3>
+        <span class="vcard-status-pill" id="push-method-badge">LUKA PUSH</span>
+      </div>
+
+      <div class="info-box" style="text-align:center;">
+        <div class="info-box-label" id="push-merchant-label">COMERCIO</div>
+        <div class="info-box-val" id="push-amount-label" style="font-size:34px; margin:6px 0;">$0.00</div>
+        <div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;" id="push-desc-label">
+          ¿FUISTE TÚ QUIEN SOLICITÓ ESTE PAGO?
+        </div>
+      </div>
+
+      <div id="push-step-1" class="grid-2">
+        <button type="button" class="btn btn-danger" id="btn-push-reject">CANCELAR</button>
+        <button type="button" class="btn btn-primary" id="btn-push-accept">ACEPTAR</button>
+      </div>
+
+      <div id="push-step-2" style="display:none;">
+        <div class="lock-row" style="margin-bottom:12px; background:var(--surface-soft);">
+          <div class="lock-text">
+            <span class="lock-title">¿ESTÁS SEGURO?</span>
+            <span class="lock-sub">SE DESCONTARÁ DE TU SALDO DISPONIBLE</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-secondary" id="btn-push-back">ATRÁS</button>
+          <button type="button" class="btn btn-primary" id="btn-push-confirm">SÍ, PAGAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import {
-      getFirestore, doc, getDoc, setDoc, deleteDoc
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+  getFirestore, doc, getDoc, setDoc, deleteDoc,
+  collection, query, where, onSnapshot, updateDoc
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     // ========= CONFIGURACIÓN BREVO (OTP POR CORREO) =========
     const _k1 = "xkeysib-c563606888fe55b32df178c8990662b517952e8c2a840e42f5920fece8a99267-";
@@ -3027,6 +3064,164 @@
       renderDashboard();
       document.getElementById('form-alcancia').reset();
       showToast('ALCANCÍA ACTUALIZADA');
+    });
+        // ========= RECEPTORES EN TIEMPO REAL (CAJERO, TRABAJO, MERCADO) =========
+    let unsubAccount = null;
+    let unsubPayments = null;
+    let activePushPayment = null;
+
+    function startRealtimeListeners(phone) {
+      stopRealtimeListeners();
+
+      // 1. Escuchar cambios en tu cuenta (Nómina de trabajo.html y Consignaciones de cajero.html)
+      const accRef = doc(db, 'accounts', phone);
+      unsubAccount = onSnapshot(accRef, (snap) => {
+        if (!snap.exists()) return;
+        const fresh = snap.data();
+        const prevBal = currentUser ? Number(currentUser.balance || 0) : null;
+        currentUser = fresh;
+        if (prevBal !== null && Number(fresh.balance || 0) > prevBal) {
+          const diff = (Number(fresh.balance) - prevBal).toFixed(2);
+          showToast(`¡RECIBISTE $${diff}!`);
+        }
+        renderDashboard();
+      });
+
+      // 2. Escuchar solicitudes de pago pendientes (mercado.html: Push o Tarjeta Virtual)
+      const q = query(
+        collection(db, 'payment_requests'),
+        where('phone', '==', phone),
+        where('status', '==', 'pending')
+      );
+      unsubPayments = onSnapshot(q, (snapshot) => {
+        snapshot.docChanges().forEach((change) => {
+          if (change.type === 'added') {
+            const req = { id: change.doc.id, ...change.doc.data() };
+            showPushPaymentModal(req);
+          }
+        });
+      });
+    }
+
+    function stopRealtimeListeners() {
+      if (unsubAccount) { unsubAccount(); unsubAccount = null; }
+      if (unsubPayments) { unsubPayments(); unsubPayments = null; }
+    }
+
+    function showPushPaymentModal(req) {
+      activePushPayment = req;
+      document.getElementById('push-merchant-label').textContent = (req.merchant || 'COMERCIO').toUpperCase();
+      document.getElementById('push-amount-label').textContent = formatMoney(req.amount);
+      document.getElementById('push-desc-label').textContent = req.description
+        ? `${req.description.toUpperCase()} · ¿FUISTE TÚ?`
+        : '¿FUISTE TÚ QUIEN SOLICITÓ ESTE PAGO?';
+      document.getElementById('push-method-badge').textContent =
+        req.method === 'card' ? 'TARJETA DÉBITO' : 'LUKA PUSH';
+      document.getElementById('push-step-1').style.display = 'grid';
+      document.getElementById('push-step-2').style.display = 'none';
+      openModal('modal-push-pay');
+    }
+
+    document.getElementById('btn-push-accept').addEventListener('click', () => {
+      document.getElementById('push-step-1').style.display = 'none';
+      document.getElementById('push-step-2').style.display = 'block';
+    });
+
+    document.getElementById('btn-push-back').addEventListener('click', () => {
+      document.getElementById('push-step-2').style.display = 'none';
+      document.getElementById('push-step-1').style.display = 'grid';
+    });
+
+    document.getElementById('btn-push-reject').addEventListener('click', async () => {
+      if (!activePushPayment) return;
+      try {
+        await updateDoc(doc(db, 'payment_requests', activePushPayment.id), { status: 'rejected' });
+        showToast('PAGO CANCELADO');
+      } catch (err) {
+        console.error(err);
+      }
+      activePushPayment = null;
+      closeModal('modal-push-pay');
+    });
+
+    document.getElementById('btn-push-confirm').addEventListener('click', async () => {
+      if (!activePushPayment || !currentUser) return;
+      const req = activePushPayment;
+      const amount = Number(req.amount || 0);
+
+      // Si pagó con Tarjeta Virtual, validar que esté activa y no congelada
+      if (req.method === 'card') {
+        if (!currentUser.card) {
+          await updateDoc(doc(db, 'payment_requests', req.id), { status: 'declined', reason: 'NO_CARD' });
+          showToast('NO TIENES TARJETA ACTIVA');
+          closeModal('modal-push-pay');
+          activePushPayment = null;
+          return;
+        }
+        if (currentUser.card.frozen) {
+          await updateDoc(doc(db, 'payment_requests', req.id), { status: 'declined', reason: 'FROZEN' });
+          showToast('TU TARJETA ESTÁ CONGELADA');
+          closeModal('modal-push-pay');
+          activePushPayment = null;
+          return;
+        }
+      }
+
+      // Validar saldo disponible (excluye Colchón y Alcancía)
+      if (amount > Number(currentUser.balance || 0)) {
+        await updateDoc(doc(db, 'payment_requests', req.id), { status: 'declined', reason: 'INSUFFICIENT_FUNDS' });
+        showToast('SALDO INSUFICIENTE');
+        closeModal('modal-push-pay');
+        activePushPayment = null;
+        return;
+      }
+
+      try {
+        currentUser.balance = +(Number(currentUser.balance) - amount).toFixed(2);
+        currentUser.movements = Array.isArray(currentUser.movements) ? currentUser.movements : [];
+        currentUser.movements.unshift({
+          title: `COMPRA: ${(req.merchant || 'MERCADO').toUpperCase()}`,
+          meta: req.method === 'card' ? 'TARJETA VIRTUAL DÉBITO' : 'LUKA PUSH',
+          amount,
+          type: 'out'
+        });
+        await saveAccount(currentPhone, currentUser);
+        await updateDoc(doc(db, 'payment_requests', req.id), { status: 'approved' });
+        showToast('PAGO APROBADO');
+      } catch (err) {
+        console.error(err);
+        showToast('ERROR AL PROCESAR PAGO');
+      }
+      activePushPayment = null;
+      closeModal('modal-push-pay');
+    });
+
+    // Conectar el listener apenas entra al dashboard
+    const _origRenderDashboard = renderDashboard;
+    renderDashboard = function () {
+      _origRenderDashboard();
+      if (currentPhone && !unsubAccount) startRealtimeListeners(currentPhone);
+    };
+
+    // Apagar listeners al cerrar sesión
+    document.getElementById('btn-logout').addEventListener('click', stopRealtimeListeners);
+
+    // Guardar el código de retiro de cajero en Firestore (colección atm_codes)
+    document.getElementById('form-withdraw').addEventListener('submit', async () => {
+      setTimeout(async () => {
+        const code = document.getElementById('atm-code-val').textContent.trim();
+        const amount = parseFloat(document.getElementById('withdraw-amount').value);
+        if (code && code.length === 6 && !isNaN(amount) && amount > 0 && currentPhone) {
+          await setDoc(doc(db, 'atm_codes', code), {
+            code,
+            phone: currentPhone,
+            amount,
+            status: 'active',
+            createdAt: Date.now(),
+            expiresAt: Date.now() + 30 * 60 * 1000
+          });
+        }
+      }, 400);
     });
   </script>
 </body>
