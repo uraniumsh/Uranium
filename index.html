@@ -1,0 +1,2035 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>LUKA — Tu plata rápida</title>
+  <!-- Google Fonts: Plus Jakarta Sans (500, 600, 700, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0F4C5C;
+      --dark: #082D38;
+      --primary-hover: #1A6B7F;
+      --soft: #E6F0F2;
+      --bg: #F4F7F8;
+      --white: #FFFFFF;
+      --border: 1.5px solid #082D38;
+      --shadow-sm: 3px 3px 0 #082D38;
+      --shadow-md: 4px 4px 0 #082D38;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--font);
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Keep email & password inputs natural */
+    input[type="email"],
+    input[type="password"] {
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        border: var(--border);
+        border-radius: var(--radius-xl);
+        box-shadow: 0 12px 32px rgba(8, 45, 56, 0.12);
+      }
+    }
+
+    /* STRICT SCREEN VISIBILITY RULES */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      padding: 20px 18px 28px;
+      gap: 18px;
+    }
+
+    @keyframes screenFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      animation: screenFadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Aparición escalonada en el panel principal */
+    @keyframes dashItemIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #screen-dashboard.active > * {
+      animation: dashItemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #screen-dashboard.active > *:nth-child(1) { animation-delay: 0.03s; }
+    #screen-dashboard.active > *:nth-child(2) { animation-delay: 0.09s; }
+    #screen-dashboard.active > *:nth-child(3) { animation-delay: 0.15s; }
+    #screen-dashboard.active > *:nth-child(4) { animation-delay: 0.21s; }
+
+    /* Centered login body below fixed top bar */
+    .login-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+      padding: 12px 0 24px;
+    }
+
+    /* Register screen content container */
+    .auth-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .auth-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    /* Top Brand Bar */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 16px;
+    }
+
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1;
+    }
+
+    .wordmark-square {
+      width: 11px;
+      height: 11px;
+      background: var(--white);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: var(--white);
+      color: var(--dark);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* Mascot Stage (NO box-shadow) */
+    .mascot-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 8px 4px;
+      gap: 12px;
+    }
+
+    .mascot-frame {
+      width: 164px;
+      height: 164px;
+      background: var(--white);
+      border: var(--border);
+      border-radius: 16px;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .mascot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      color: var(--dark);
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--dark);
+      opacity: 0.8;
+      max-width: 320px;
+    }
+
+    /* Forms & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .field-label {
+      display: block;
+      text-align: left;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #082D38;
+    }
+
+    .login-body .field-label {
+      text-align: left;
+      width: 100%;
+    }
+
+    .login-body .phone-row input {
+      text-align: left;
+    }
+
+    .input-text {
+      width: 100%;
+      height: 54px;
+      padding: 0 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark);
+      background: #FFFFFF;
+      border: 1.5px solid #082D38;
+      border-radius: 10px;
+      outline: none;
+      text-align: left;
+      box-sizing: border-box;
+      transition: box-shadow 120ms ease;
+    }
+
+    .input-text::placeholder {
+      color: #6B8189;
+      font-weight: 700;
+    }
+
+    .input-text:focus {
+      box-shadow: 0 0 0 3px var(--soft);
+    }
+
+    .phone-row {
+      display: flex;
+      align-items: stretch;
+      height: 54px;
+      background: #FFFFFF;
+      border: 1.5px solid #082D38;
+      border-radius: 10px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .phone-prefix {
+      padding: 0 16px;
+      background: var(--primary);
+      color: var(--white);
+      border-right: var(--border);
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.04em;
+    }
+
+    .phone-row input {
+      border: none;
+      flex: 1;
+      height: 100%;
+      padding: 0 16px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--dark);
+      background: transparent;
+      outline: none;
+      letter-spacing: 0.05em;
+      min-width: 0;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .phone-row input::placeholder {
+      color: #6B8189;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--dark);
+      border-left: 4px solid var(--primary-hover);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      line-height: 1.35;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .demo-hint {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      line-height: 1.5;
+      letter-spacing: 0.03em;
+      color: var(--dark);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-dark:hover {
+      background: var(--primary);
+    }
+
+    .btn-ghost {
+      background: var(--white);
+      color: var(--dark);
+      box-shadow: 2px 2px 0 var(--dark);
+    }
+
+    .btn-ghost:hover {
+      background: var(--soft);
+    }
+
+    .btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      background: var(--white);
+      color: var(--dark);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--dark);
+      transition: background-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--soft);
+    }
+
+    .btn-icon:active {
+      transform: scale(0.94);
+      box-shadow: 1px 1px 0 var(--dark);
+    }
+
+    /* PIN Screen */
+    .screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0 20px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 22px 0 8px;
+    }
+
+    .pin-dot {
+      width: 22px;
+      height: 22px;
+      border: var(--border);
+      border-radius: 50%;
+      background: var(--white);
+      transition: background-color 100ms ease, transform 100ms ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .key-btn {
+      height: 66px;
+      font-size: 24px;
+      font-weight: 800;
+      background: var(--white);
+      color: var(--dark);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+    }
+
+    .key-btn:active {
+      background: var(--soft);
+      transform: scale(0.95);
+      box-shadow: 1px 1px 0 var(--dark);
+    }
+
+    .key-btn.key-alt {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      background: var(--soft);
+    }
+
+    /* Dashboard Header */
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .dash-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .dash-avatar {
+      width: 56px;
+      height: 56px;
+      background: var(--white);
+      border: var(--border);
+      border-radius: 16px;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 1px;
+      overflow: hidden;
+    }
+
+    .dash-greeting {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .dash-brand-mini {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .dash-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hero Balance Card */
+    .balance-card {
+      background: var(--primary);
+      color: var(--white);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .balance-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .balance-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .eye-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eye-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .balance-amount {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-top: 2px;
+    }
+
+    .balance-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.03em;
+    }
+
+    .balance-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .bd-box {
+      background: rgba(8, 45, 56, 0.38);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .bd-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .bd-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    /* 2x2 Action Grid */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .action-card {
+      background: var(--white);
+      color: var(--dark);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-align: center;
+      transition: background-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+
+    .action-card:hover {
+      background: var(--soft);
+    }
+
+    .action-card:active {
+      transform: scale(0.97);
+      box-shadow: 1px 1px 0 var(--dark);
+    }
+
+    .action-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Quick Top-up Bar */
+    .quick-topup {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--soft);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .quick-topup button {
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+
+    .quick-topup button:hover {
+      background: var(--primary);
+    }
+
+    /* Movements List */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--dark);
+      padding: 0 2px;
+    }
+
+    .empty-tx {
+      background: var(--white);
+      border: 1.5px dashed #9EB4BC;
+      border-radius: var(--radius-sm);
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #4D6A73;
+      letter-spacing: 0.05em;
+    }
+
+    /* STRICT MODAL VISIBILITY & ANIMATIONS */
+    @keyframes backdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes backdropFadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @keyframes modalSlideOut {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+      }
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 45, 56, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: backdropFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      animation: modalSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-backdrop.closing {
+      display: flex;
+      animation: backdropFadeOut 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-backdrop.closing .modal-sheet {
+      animation: modalSlideOut 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 16px 40px rgba(8, 45, 56, 0.35);
+      padding: 20px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--soft);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--dark);
+    }
+
+    /* Quick Amount Chips */
+    .quick-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip-btn {
+      padding: 9px 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--dark);
+      background: var(--soft);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chip-btn:hover,
+    .chip-btn:active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.95);
+    }
+
+    .chip-btn:hover,
+    .chip-btn:active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* Segmented Toggle Tabs */
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--soft);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+    }
+
+    .tab-btn {
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--dark);
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* Lock Row (Colchón) */
+    .lock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .lock-toggle {
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lock-toggle.locked {
+      background: var(--primary);
+    }
+
+    /* ATM Code Box */
+    .atm-code-box {
+      background: var(--primary);
+      color: var(--white);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .atm-code {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--white);
+    }
+
+    .atm-timer {
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.06em;
+    }
+
+    /* Goal Progress Bar (Alcancía) */
+    .goal-card {
+      background: var(--bg);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .goal-track {
+      width: 100%;
+      height: 14px;
+      background: var(--white);
+      border: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .goal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 220ms ease;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: var(--dark);
+      color: var(--white);
+      border: 1.5px solid var(--primary-hover);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 24px rgba(8, 45, 56, 0.35);
+      padding: 12px 18px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      z-index: 200;
+      display: none;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+
+    <!-- ==================== 1. PHONE LOGIN ==================== -->
+    <section class="screen active" id="screen-phone">
+      <div class="brand-bar">
+        <span class="wordmark"><span class="wordmark-square"></span>LUKA</span>
+        <span class="brand-tag">COLOMBIA</span>
+      </div>
+
+      <div class="login-body">
+        <div class="mascot-stage">
+          <div class="mascot-frame" aria-label="Personaje LUKA">
+            <img
+              src="https://res.cloudinary.com/lslbqjsx/image/upload/f_auto,q_auto/1001728885"
+              alt="Personaje LUKA"
+              class="mascot-img"
+              onerror="this.onerror=null; this.src='https://placehold.co/200x200/FFFFFF/082D38?text=LUKA';"
+            >
+          </div>
+          <h1 class="hero-title">TU PLATA, SIN FILAS NI ENREDOS.</h1>
+          <p class="hero-sub">ENTRA CON TU NÚMERO DE CELULAR. RÁPIDA, CLARA Y SIEMPRE LISTA.</p>
+        </div>
+
+        <form id="phoneForm" class="auth-form" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="phoneInput">NÚMERO DE CELULAR</label>
+            <div class="phone-row">
+              <span class="phone-prefix">+57</span>
+              <input id="phoneInput" class="tabular" type="tel" inputmode="numeric" maxlength="12" placeholder="300 123 4567" required>
+            </div>
+          </div>
+
+          <div id="phoneError" class="error-msg"></div>
+
+          <button class="btn btn-primary" type="submit" style="margin-top: 16px;">CONTINUAR</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PIN SCREEN ==================== -->
+    <section class="screen" id="screen-pin">
+      <div class="screen-top">
+        <button class="btn-icon" id="pinBackBtn" type="button" aria-label="Volver">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span class="wordmark" style="font-size:20px; color:var(--dark);"><span class="wordmark-square" style="background:var(--dark);"></span>LUKA</span>
+        <span style="width:42px;"></span>
+      </div>
+
+      <div style="text-align:center; margin-top:10px;">
+        <h2 class="hero-title">INGRESA TU CLAVE</h2>
+        <p class="hero-sub tabular" id="pinPhoneLabel" style="margin:6px auto 0;">+57 300 123 4567</p>
+      </div>
+
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div id="pinError" class="error-msg" style="text-align:center;"></div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="key-btn tabular" data-key="1">1</button>
+        <button type="button" class="key-btn tabular" data-key="2">2</button>
+        <button type="button" class="key-btn tabular" data-key="3">3</button>
+        <button type="button" class="key-btn tabular" data-key="4">4</button>
+        <button type="button" class="key-btn tabular" data-key="5">5</button>
+        <button type="button" class="key-btn tabular" data-key="6">6</button>
+        <button type="button" class="key-btn tabular" data-key="7">7</button>
+        <button type="button" class="key-btn tabular" data-key="8">8</button>
+        <button type="button" class="key-btn tabular" data-key="9">9</button>
+        <button type="button" class="key-btn key-alt" data-key="clear">BORRAR</button>
+        <button type="button" class="key-btn tabular" data-key="0">0</button>
+        <button type="button" class="key-btn key-alt" data-key="back">⌫</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. REGISTRATION SCREEN ==================== -->
+    <section class="screen" id="screen-register">
+      <div class="screen-top">
+        <button class="btn-icon" id="regBackBtn" type="button" aria-label="Volver">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span class="wordmark" style="font-size:20px; color:var(--dark);"><span class="wordmark-square" style="background:var(--dark);"></span>LUKA</span>
+        <span style="width:42px;"></span>
+      </div>
+
+      <div class="auth-content">
+        <div style="text-align: left; width: 100%;">
+          <h2 class="hero-title" style="text-align: left; margin-bottom: 4px;">CREA TU CUENTA</h2>
+          <p class="hero-sub tabular" id="regPhoneLabel" style="text-align: left; margin: 0 0 24px 0; max-width: none;">+57 300 000 0000</p>
+        </div>
+
+        <form id="registerForm" class="auth-form" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="regName">NOMBRE COMPLETO</label>
+            <input id="regName" class="input-text" type="text" placeholder="EJ. SOFÍA HERRERA" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="regEmail">CORREO ELECTRÓNICO</label>
+            <input id="regEmail" class="input-text" type="email" placeholder="nombre@correo.com" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="regPin">CREA TU CLAVE DE 4 DÍGITOS</label>
+            <input id="regPin" class="input-text tabular" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required>
+          </div>
+
+          <div id="regError" class="error-msg"></div>
+
+          <button class="btn btn-primary" type="submit" style="margin-top: 24px;">CREAR CUENTA</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 4. DASHBOARD SCREEN ==================== -->
+    <section class="screen" id="screen-dashboard">
+      <header class="dash-header">
+        <div class="dash-user">
+          <div class="dash-avatar" aria-hidden="true">
+            <img
+              src="https://res.cloudinary.com/lslbqjsx/image/upload/f_auto,q_auto/1001728885"
+              alt="Avatar LUKA"
+              class="mascot-img"
+              onerror="this.onerror=null; this.src='https://placehold.co/100x100/FFFFFF/082D38?text=L';"
+            >
+          </div>
+          <div class="dash-greeting">
+            <span class="dash-brand-mini">LUKA · HOLA</span>
+            <span class="dash-name" id="dashUserName">CARLOS MENDOZA</span>
+          </div>
+        </div>
+
+        <button class="btn-icon" id="logoutBtn" type="button" title="Salir" aria-label="Cerrar sesión">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </header>
+
+      <!-- Hero Balance Card -->
+      <section class="balance-card">
+        <div class="balance-top">
+          <span class="balance-label">SALDO DISPONIBLE</span>
+          <button type="button" class="eye-btn" id="toggleBalanceBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="eyeLabel">OCULTAR</span>
+          </button>
+        </div>
+
+        <div class="balance-amount tabular" id="dashAvailable">$320.00</div>
+        <div class="balance-sub tabular" id="dashTotalNote">TOTAL CON AHORROS: $555.50</div>
+
+        <div class="balance-breakdown">
+          <div class="bd-box">
+            <span class="bd-label">COLCHÓN</span>
+            <span class="bd-val tabular" id="dashColchon">$150.00</span>
+          </div>
+          <div class="bd-box">
+            <span class="bd-label">ALCANCÍA</span>
+            <span class="bd-val tabular" id="dashAlcancia">$85.50 / $500.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x2 Action Grid -->
+      <section class="actions-grid" aria-label="Acciones principales">
+        <button type="button" class="action-card" id="openSendBtn">
+          <span class="action-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#082D38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </span>
+          <span>ENVIAR</span>
+        </button>
+
+        <button type="button" class="action-card" id="openWithdrawBtn">
+          <span class="action-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#082D38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </span>
+          <span>RETIRAR / CAJERO</span>
+        </button>
+
+        <button type="button" class="action-card" id="openColchonBtn">
+          <span class="action-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#082D38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <span>COLCHÓN</span>
+        </button>
+
+        <button type="button" class="action-card" id="openAlcanciaBtn">
+          <span class="action-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#082D38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg>
+          </span>
+          <span>ALCANCÍA</span>
+        </button>
+      </section>
+
+      <!-- Movements History -->
+      <section style="display:flex; flex-direction:column; gap:10px;">
+        <div class="section-head">
+          <span>MOVIMIENTOS</span>
+          <span class="tabular" id="txCountLabel">0</span>
+        </div>
+        <div class="tx-list" id="txList"></div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: ENVIAR PLATA ==================== -->
+  <div class="modal-backdrop" id="modalSend" role="dialog" aria-modal="true" aria-labelledby="titleSend">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="titleSend">ENVIAR PLATA</h3>
+        <button type="button" class="btn-icon" data-close="modalSend" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="sendForm" style="display:flex; flex-direction:column; gap:12px;" autocomplete="off">
+        <div class="field-group">
+          <label class="field-label" for="sendPhone">CELULAR O CONTACTO</label>
+          <input id="sendPhone" class="input-text tabular" type="text" placeholder="300 555 8899" required>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sendAmount">MONTO ($)</label>
+          <input id="sendAmount" class="input-text tabular" type="number" step="0.01" min="0.50" placeholder="25.00" required>
+          <div class="quick-chips" data-target="sendAmount">
+            <button type="button" class="chip-btn tabular" data-val="10">$10.00</button>
+            <button type="button" class="chip-btn tabular" data-val="25">$25.00</button>
+            <button type="button" class="chip-btn tabular" data-val="50">$50.00</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sendNote">NOTA (OPCIONAL)</label>
+          <input id="sendNote" class="input-text" type="text" placeholder="EJ. ALMUERZO">
+        </div>
+
+        <div id="sendError" class="error-msg"></div>
+
+        <button type="submit" class="btn btn-primary">ENVIAR AHORA</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RETIRAR / CAJERO ==================== -->
+  <div class="modal-backdrop" id="modalWithdraw" role="dialog" aria-modal="true" aria-labelledby="titleWithdraw">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="titleWithdraw">RETIRAR / CAJERO</h3>
+        <button type="button" class="btn-icon" data-close="modalWithdraw" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div id="withdrawStepForm">
+        <form id="withdrawForm" style="display:flex; flex-direction:column; gap:12px;" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="withdrawAmount">MONTO A RETIRAR ($)</label>
+            <input id="withdrawAmount" class="input-text tabular" type="number" step="1" min="5" placeholder="20.00" required>
+            <div class="quick-chips" data-target="withdrawAmount">
+              <button type="button" class="chip-btn tabular" data-val="20">$20.00</button>
+              <button type="button" class="chip-btn tabular" data-val="50">$50.00</button>
+              <button type="button" class="chip-btn tabular" data-val="100">$100.00</button>
+            </div>
+          </div>
+
+          <div id="withdrawError" class="error-msg"></div>
+
+          <button type="submit" class="btn btn-primary">GENERAR CÓDIGO</button>
+        </form>
+      </div>
+
+      <div id="withdrawStepCode" style="display:none; flex-direction:column; gap:14px;">
+        <div class="atm-code-box">
+          <span style="font-size:11px; font-weight:800; letter-spacing:0.06em;">CÓDIGO PARA CAJERO</span>
+          <div class="atm-code tabular" id="atmCodeDisplay">000 000</div>
+          <div class="atm-timer tabular" id="atmTimerDisplay">EXPIRA EN 15:00</div>
+        </div>
+        <div class="demo-hint">
+          MONTO RESERVADO: <strong class="tabular" id="atmAmountDisplay">$0.00</strong><br>
+          INGRESA ESTE CÓDIGO EN EL CAJERO.
+        </div>
+        <button type="button" class="btn btn-dark" id="atmDoneBtn">LISTO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: COLCHÓN ==================== -->
+  <div class="modal-backdrop" id="modalColchon" role="dialog" aria-modal="true" aria-labelledby="titleColchon">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="titleColchon">COLCHÓN</h3>
+        <button type="button" class="btn-icon" data-close="modalColchon" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="balance-card" style="padding:16px; box-shadow:3px 3px 0 #082D38;">
+        <span class="balance-label">GUARDADO EN COLCHÓN</span>
+        <div class="balance-amount tabular" id="colchonBalanceDisplay" style="font-size:32px;">$150.00</div>
+      </div>
+
+      <div class="lock-row">
+        <div>
+          <div style="font-size:12px; font-weight:800;" id="colchonLockTitle">CANDADO ABIERTO</div>
+          <div style="font-size:10.5px; font-weight:700; opacity:0.8;" id="colchonLockSub">PUEDES RETIRAR CUANDO QUIERAS</div>
+        </div>
+        <button type="button" class="lock-toggle" id="colchonLockBtn">BLOQUEAR</button>
+      </div>
+
+      <div class="tab-row">
+        <button type="button" class="tab-btn active" id="colchonTabSave">GUARDAR</button>
+        <button type="button" class="tab-btn" id="colchonTabTake">SACAR</button>
+      </div>
+
+      <form id="colchonForm" style="display:flex; flex-direction:column; gap:12px;" autocomplete="off">
+        <div class="field-group">
+          <label class="field-label" for="colchonAmount">MONTO ($)</label>
+          <input id="colchonAmount" class="input-text tabular" type="number" step="0.01" min="1" placeholder="25.00" required>
+        </div>
+
+        <div id="colchonError" class="error-msg"></div>
+
+        <button type="submit" class="btn btn-primary" id="colchonSubmitBtn">GUARDAR EN COLCHÓN</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ALCANCÍA ==================== -->
+  <div class="modal-backdrop" id="modalAlcancia" role="dialog" aria-modal="true" aria-labelledby="titleAlcancia">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="titleAlcancia">ALCANCÍA</h3>
+        <button type="button" class="btn-icon" data-close="modalAlcancia" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="goal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong id="goalNameDisplay" style="font-size:13px;">VIAJE A SANTA MARTA</strong>
+          <span class="tabular" id="goalPctDisplay" style="font-size:14px; font-weight:800; color:var(--primary);">0%</span>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" id="goalBarFill"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11.5px;">
+          <span>AHORRADO: <strong class="tabular" id="goalSavedDisplay">$85.50</strong></span>
+          <span>META: <strong class="tabular" id="goalTargetDisplay">$500.00</strong></span>
+        </div>
+      </div>
+
+      <div class="tab-row">
+        <button type="button" class="tab-btn active" id="alcTabSave">ABONAR</button>
+        <button type="button" class="tab-btn" id="alcTabTake">RETIRAR</button>
+      </div>
+
+      <form id="alcanciaForm" style="display:flex; flex-direction:column; gap:12px;" autocomplete="off">
+        <div class="field-group">
+          <label class="field-label" for="alcanciaAmount">MONTO ($)</label>
+          <input id="alcanciaAmount" class="input-text tabular" type="number" step="0.01" min="1" placeholder="20.00" required>
+        </div>
+
+        <div id="alcanciaError" class="error-msg"></div>
+
+        <button type="submit" class="btn btn-primary" id="alcanciaSubmitBtn">ABONAR A ALCANCÍA</button>
+      </form>
+
+      <details style="border-top:1.5px solid var(--soft); padding-top:10px;">
+        <summary style="cursor:pointer; font-size:12px; font-weight:800; color:var(--primary);">EDITAR META</summary>
+        <form id="goalEditForm" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+          <input id="goalNameInput" class="input-text" type="text" placeholder="NOMBRE DE LA META" style="padding:11px 12px; font-size:13px;" required>
+          <input id="goalTargetInput" class="input-text tabular" type="number" step="1" min="10" placeholder="MONTO META ($)" style="padding:11px 12px; font-size:13px;" required>
+          <button type="submit" class="btn btn-ghost" style="min-height:44px;">GUARDAR META</button>
+        </form>
+      </details>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_KEY = 'luka_wallet_v3';
+
+      let pendingPhone = '';
+      let activePhone = null;
+      let pinBuffer = '';
+      let hideBalances = false;
+      let colchonMode = 'save';
+      let alcanciaMode = 'save';
+      let atmTimerHandle = null;
+      let toastHandle = null;
+
+      function cleanPhone(v) {
+        return String(v || '').replace(/\D/g, '').slice(0, 10);
+      }
+
+      function formatPhone(v) {
+        const d = cleanPhone(v);
+        if (d.length <= 3) return d;
+        if (d.length <= 6) return d.slice(0, 3) + ' ' + d.slice(3);
+        return d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6);
+      }
+
+      function fmtMoney(n) {
+        const num = Number(n) || 0;
+        return '$' + num.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function nowLabel() {
+        const d = new Date();
+        const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+        const pad = x => String(x).padStart(2, '0');
+        return d.getDate() + ' ' + months[d.getMonth()] + ' · ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function defaultDB() {
+        return { users: {} };
+      }
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultDB();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.users) return defaultDB();
+          return parsed;
+        } catch (err) {
+          return defaultDB();
+        }
+      }
+
+      function saveDB(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      const db = loadDB();
+
+      function getUser() {
+        return activePhone ? db.users[activePhone] : null;
+      }
+
+      function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById(id);
+        if (target) {
+          void target.offsetWidth;
+          target.classList.add('active');
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function showError(id, msg) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!msg) {
+          el.textContent = '';
+          el.classList.remove('show');
+        } else {
+          el.textContent = msg;
+          el.classList.add('show');
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastHandle) clearTimeout(toastHandle);
+        toastHandle = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (!m) return;
+        m.classList.remove('closing');
+        m.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (!m || !m.classList.contains('open')) return;
+        m.classList.add('closing');
+        setTimeout(() => {
+          m.classList.remove('open', 'closing');
+        }, 200);
+        if (id === 'modalWithdraw' && atmTimerHandle) {
+          clearInterval(atmTimerHandle);
+          atmTimerHandle = null;
+        }
+      }
+
+      function addTransaction(user, title, amount, type) {
+        user.transactions.unshift({
+          id: 'tx-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+          title: String(title || 'MOVIMIENTO').toUpperCase(),
+          date: nowLabel(),
+          amount: Number(Number(amount).toFixed(2)),
+          type: type
+        });
+        saveDB(db);
+        renderDashboard();
+      }
+
+      function renderDashboard() {
+        const u = getUser();
+        if (!u) return;
+
+        document.getElementById('dashUserName').textContent = u.name;
+        const total = u.balance + u.colchon + u.alcancia;
+
+        document.getElementById('dashAvailable').textContent = hideBalances ? '•••••' : fmtMoney(u.balance);
+        document.getElementById('dashColchon').textContent = hideBalances ? '••••' : fmtMoney(u.colchon);
+        document.getElementById('dashAlcancia').textContent = hideBalances
+          ? '••••'
+          : fmtMoney(u.alcancia) + ' / ' + fmtMoney(u.goalTarget);
+        document.getElementById('dashTotalNote').textContent = hideBalances
+          ? 'SALDOS OCULTOS'
+          : 'TOTAL CON AHORROS: ' + fmtMoney(total);
+        document.getElementById('eyeLabel').textContent = hideBalances ? 'MOSTRAR' : 'OCULTAR';
+
+        const txList = document.getElementById('txList');
+        document.getElementById('txCountLabel').textContent = String(u.transactions.length);
+
+        txList.innerHTML = '';
+        if (u.transactions.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-tx';
+          empty.textContent = 'SIN MOVIMIENTOS AÚN';
+          txList.appendChild(empty);
+          return;
+        }
+
+        u.transactions.forEach(tx => {
+          const item = document.createElement('div');
+          item.className = 'tx-item';
+
+          const left = document.createElement('div');
+          left.className = 'tx-left';
+
+          const title = document.createElement('span');
+          title.className = 'tx-title';
+          title.textContent = tx.title;
+
+          const date = document.createElement('span');
+          date.className = 'tx-date tabular';
+          date.textContent = tx.date;
+
+          left.appendChild(title);
+          left.appendChild(date);
+
+          const badge = document.createElement('span');
+          badge.className = 'tx-badge tabular ' + (tx.type === 'in' ? 'in' : 'out');
+          badge.textContent = (tx.type === 'in' ? '+' : '-') + fmtMoney(tx.amount);
+
+          item.appendChild(left);
+          item.appendChild(badge);
+          txList.appendChild(item);
+        });
+      }
+
+      function updatePinDots() {
+        const dots = document.querySelectorAll('#pinDots .pin-dot');
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('filled', i < pinBuffer.length);
+        });
+      }
+
+      function updateColchonUI() {
+        const u = getUser();
+        if (!u) return;
+        document.getElementById('colchonBalanceDisplay').textContent = fmtMoney(u.colchon);
+
+        const lockBtn = document.getElementById('colchonLockBtn');
+        const lockTitle = document.getElementById('colchonLockTitle');
+        const lockSub = document.getElementById('colchonLockSub');
+
+        if (u.colchonLocked) {
+          lockBtn.textContent = 'DESBLOQUEAR';
+          lockBtn.classList.add('locked');
+          lockTitle.textContent = 'CANDADO BLOQUEADO';
+          lockSub.textContent = 'RETIROS BLOQUEADOS';
+        } else {
+          lockBtn.textContent = 'BLOQUEAR';
+          lockBtn.classList.remove('locked');
+          lockTitle.textContent = 'CANDADO ABIERTO';
+          lockSub.textContent = 'PUEDES RETIRAR CUANDO QUIERAS';
+        }
+
+        document.getElementById('colchonTabSave').classList.toggle('active', colchonMode === 'save');
+        document.getElementById('colchonTabTake').classList.toggle('active', colchonMode === 'take');
+        document.getElementById('colchonSubmitBtn').textContent = colchonMode === 'save'
+          ? 'GUARDAR EN COLCHÓN'
+          : 'SACAR A DISPONIBLE';
+      }
+
+      function updateAlcanciaUI() {
+        const u = getUser();
+        if (!u) return;
+        const pct = Math.min(100, Math.round((u.alcancia / Math.max(1, u.goalTarget)) * 100));
+
+        document.getElementById('goalNameDisplay').textContent = u.goalName;
+        document.getElementById('goalPctDisplay').textContent = pct + '%';
+        document.getElementById('goalBarFill').style.width = pct + '%';
+        document.getElementById('goalSavedDisplay').textContent = fmtMoney(u.alcancia);
+        document.getElementById('goalTargetDisplay').textContent = fmtMoney(u.goalTarget);
+        document.getElementById('goalNameInput').value = u.goalName;
+        document.getElementById('goalTargetInput').value = u.goalTarget;
+
+        document.getElementById('alcTabSave').classList.toggle('active', alcanciaMode === 'save');
+        document.getElementById('alcTabTake').classList.toggle('active', alcanciaMode === 'take');
+        document.getElementById('alcanciaSubmitBtn').textContent = alcanciaMode === 'save'
+          ? 'ABONAR A ALCANCÍA'
+          : 'RETIRAR A DISPONIBLE';
+      }
+
+      // Phone Login
+      const phoneInput = document.getElementById('phoneInput');
+      phoneInput.addEventListener('input', () => {
+        phoneInput.value = formatPhone(phoneInput.value);
+        showError('phoneError', '');
+      });
+
+      document.getElementById('phoneForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const digits = cleanPhone(phoneInput.value);
+        if (digits.length !== 10 || !digits.startsWith('3')) {
+          showError('phoneError', 'INGRESA UN CELULAR COLOMBIANO VÁLIDO DE 10 DÍGITOS.');
+          return;
+        }
+        pendingPhone = digits;
+        if (db.users[digits]) {
+          pinBuffer = '';
+          updatePinDots();
+          showError('pinError', '');
+          document.getElementById('pinPhoneLabel').textContent = '+57 ' + formatPhone(digits);
+          showScreen('screen-pin');
+        } else {
+          showError('regError', '');
+          document.getElementById('regPhoneLabel').textContent = '+57 ' + formatPhone(digits);
+          document.getElementById('regName').value = '';
+          document.getElementById('regEmail').value = '';
+          document.getElementById('regPin').value = '';
+          showScreen('screen-register');
+        }
+      });
+
+      // Back Navigation
+      document.getElementById('pinBackBtn').addEventListener('click', () => showScreen('screen-phone'));
+      document.getElementById('regBackBtn').addEventListener('click', () => showScreen('screen-phone'));
+
+      // PIN Keypad
+      document.getElementById('keypad').addEventListener('click', e => {
+        const btn = e.target.closest('[data-key]');
+        if (!btn) return;
+        const key = btn.getAttribute('data-key');
+        showError('pinError', '');
+
+        if (key === 'clear') {
+          pinBuffer = '';
+        } else if (key === 'back') {
+          pinBuffer = pinBuffer.slice(0, -1);
+        } else if (pinBuffer.length < 4) {
+          pinBuffer += key;
+        }
+
+        updatePinDots();
+
+        if (pinBuffer.length === 4) {
+          const user = db.users[pendingPhone];
+          if (user && user.pin === pinBuffer) {
+            activePhone = pendingPhone;
+            pinBuffer = '';
+            updatePinDots();
+            renderDashboard();
+            showScreen('screen-dashboard');
+          } else {
+            showError('pinError', 'CLAVE INCORRECTA. INTENTA DE NUEVO.');
+            setTimeout(() => {
+              pinBuffer = '';
+              updatePinDots();
+            }, 350);
+          }
+        }
+      });
+
+      // Registration
+      document.getElementById('registerForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const pin = document.getElementById('regPin').value.replace(/\D/g, '');
+
+        if (name.length < 2) {
+          showError('regError', 'INGRESA TU NOMBRE COMPLETO.');
+          return;
+        }
+        if (pin.length !== 4) {
+          showError('regError', 'LA CLAVE DEBE TENER EXACTAMENTE 4 DÍGITOS.');
+          return;
+        }
+
+        db.users[pendingPhone] = {
+          phone: pendingPhone,
+          pin: pin,
+          name: name.toUpperCase(),
+          email: email,
+          balance: 0.00,
+          colchon: 0.00,
+          colchonLocked: false,
+          alcancia: 0.00,
+          goalName: 'MI PRIMERA META',
+          goalTarget: 300.00,
+          transactions: []
+        };
+        saveDB(db);
+        activePhone = pendingPhone;
+        renderDashboard();
+        showScreen('screen-dashboard');
+        showToast('CUENTA CREADA');
+      });
+
+      // Logout & Toggle Balance
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        activePhone = null;
+        pendingPhone = '';
+        pinBuffer = '';
+        phoneInput.value = '';
+        showScreen('screen-phone');
+      });
+
+      document.getElementById('toggleBalanceBtn').addEventListener('click', () => {
+        hideBalances = !hideBalances;
+        renderDashboard();
+      });
+
+      // Close Modals
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', e => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      // Quick Amount Chips
+      document.querySelectorAll('.quick-chips').forEach(group => {
+        group.addEventListener('click', e => {
+          const chip = e.target.closest('.chip-btn');
+          if (!chip) return;
+          const target = document.getElementById(group.getAttribute('data-target'));
+          if (target) target.value = chip.getAttribute('data-val');
+        });
+      });
+
+      // Modal: Enviar Plata
+      document.getElementById('openSendBtn').addEventListener('click', () => {
+        showError('sendError', '');
+        document.getElementById('sendPhone').value = '';
+        document.getElementById('sendAmount').value = '';
+        document.getElementById('sendNote').value = '';
+        openModal('modalSend');
+      });
+
+      document.getElementById('sendForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = getUser();
+        if (!u) return;
+        const to = document.getElementById('sendPhone').value.trim();
+        const amount = parseFloat(document.getElementById('sendAmount').value);
+        const note = document.getElementById('sendNote').value.trim();
+
+        if (!to) {
+          showError('sendError', 'INGRESA UN NÚMERO O CONTACTO.');
+          return;
+        }
+        if (isNaN(amount) || amount <= 0) {
+          showError('sendError', 'INGRESA UN MONTO VÁLIDO.');
+          return;
+        }
+        if (amount > u.balance) {
+          showError('sendError', 'SALDO DISPONIBLE INSUFICIENTE.');
+          return;
+        }
+
+        u.balance = Number((u.balance - amount).toFixed(2));
+        const desc = note
+          ? 'ENVÍO A ' + to.toUpperCase() + ' · ' + note.toUpperCase()
+          : 'ENVÍO A ' + to.toUpperCase();
+        addTransaction(u, desc, amount, 'out');
+        closeModal('modalSend');
+        showToast('ENVIASTE ' + fmtMoney(amount));
+      });
+
+      // Modal: Retirar / Cajero (15-min countdown)
+      document.getElementById('openWithdrawBtn').addEventListener('click', () => {
+        showError('withdrawError', '');
+        document.getElementById('withdrawAmount').value = '';
+        document.getElementById('withdrawStepForm').style.display = 'block';
+        document.getElementById('withdrawStepCode').style.display = 'none';
+        openModal('modalWithdraw');
+      });
+
+      document.getElementById('withdrawForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = getUser();
+        if (!u) return;
+        const amount = parseFloat(document.getElementById('withdrawAmount').value);
+
+        if (isNaN(amount) || amount < 5) {
+          showError('withdrawError', 'EL RETIRO MÍNIMO ES $5.00.');
+          return;
+        }
+        if (amount > u.balance) {
+          showError('withdrawError', 'SALDO DISPONIBLE INSUFICIENTE.');
+          return;
+        }
+
+        u.balance = Number((u.balance - amount).toFixed(2));
+        addTransaction(u, 'RETIRO EN CAJERO', amount, 'out');
+
+        const rawCode = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('atmCodeDisplay').textContent = rawCode.slice(0, 3) + ' ' + rawCode.slice(3);
+        document.getElementById('atmAmountDisplay').textContent = fmtMoney(amount);
+        document.getElementById('withdrawStepForm').style.display = 'none';
+        document.getElementById('withdrawStepCode').style.display = 'flex';
+
+        let secondsLeft = 15 * 60;
+        const timerEl = document.getElementById('atmTimerDisplay');
+        const renderTimer = () => {
+          const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+          const s = String(secondsLeft % 60).padStart(2, '0');
+          timerEl.textContent = 'EXPIRA EN ' + m + ':' + s;
+        };
+        renderTimer();
+        if (atmTimerHandle) clearInterval(atmTimerHandle);
+        atmTimerHandle = setInterval(() => {
+          secondsLeft = Math.max(0, secondsLeft - 1);
+          renderTimer();
+          if (secondsLeft === 0) clearInterval(atmTimerHandle);
+        }, 1000);
+      });
+
+      document.getElementById('atmDoneBtn').addEventListener('click', () => closeModal('modalWithdraw'));
+
+      // Modal: Colchón
+      document.getElementById('openColchonBtn').addEventListener('click', () => {
+        colchonMode = 'save';
+        showError('colchonError', '');
+        document.getElementById('colchonAmount').value = '';
+        updateColchonUI();
+        openModal('modalColchon');
+      });
+
+      document.getElementById('colchonLockBtn').addEventListener('click', () => {
+        const u = getUser();
+        if (!u) return;
+        u.colchonLocked = !u.colchonLocked;
+        saveDB(db);
+        updateColchonUI();
+        showToast(u.colchonLocked ? 'COLCHÓN BLOQUEADO' : 'COLCHÓN DESBLOQUEADO');
+      });
+
+      document.getElementById('colchonTabSave').addEventListener('click', () => {
+        colchonMode = 'save';
+        showError('colchonError', '');
+        updateColchonUI();
+      });
+
+      document.getElementById('colchonTabTake').addEventListener('click', () => {
+        colchonMode = 'take';
+        showError('colchonError', '');
+        updateColchonUI();
+      });
+
+      document.getElementById('colchonForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = getUser();
+        if (!u) return;
+        const amount = parseFloat(document.getElementById('colchonAmount').value);
+
+        if (isNaN(amount) || amount <= 0) {
+          showError('colchonError', 'INGRESA UN MONTO VÁLIDO.');
+          return;
+        }
+
+        if (colchonMode === 'save') {
+          if (amount > u.balance) {
+            showError('colchonError', 'NO TIENES SUFICIENTE DISPONIBLE.');
+            return;
+          }
+          u.balance = Number((u.balance - amount).toFixed(2));
+          u.colchon = Number((u.colchon + amount).toFixed(2));
+          addTransaction(u, 'GUARDADO EN COLCHÓN', amount, 'out');
+          showToast('GUARDASTE ' + fmtMoney(amount));
+        } else {
+          if (u.colchonLocked) {
+            showError('colchonError', 'DESBLOQUEA EL CANDADO PARA RETIRAR.');
+            return;
+          }
+          if (amount > u.colchon) {
+            showError('colchonError', 'NO TIENES TANTO EN EL COLCHÓN.');
+            return;
+          }
+          u.colchon = Number((u.colchon - amount).toFixed(2));
+          u.balance = Number((u.balance + amount).toFixed(2));
+          addTransaction(u, 'RETIRO DE COLCHÓN', amount, 'in');
+          showToast('SACASTE ' + fmtMoney(amount));
+        }
+        closeModal('modalColchon');
+      });
+
+      // Modal: Alcancía
+      document.getElementById('openAlcanciaBtn').addEventListener('click', () => {
+        alcanciaMode = 'save';
+        showError('alcanciaError', '');
+        document.getElementById('alcanciaAmount').value = '';
+        updateAlcanciaUI();
+        openModal('modalAlcancia');
+      });
+
+      document.getElementById('alcTabSave').addEventListener('click', () => {
+        alcanciaMode = 'save';
+        showError('alcanciaError', '');
+        updateAlcanciaUI();
+      });
+
+      document.getElementById('alcTabTake').addEventListener('click', () => {
+        alcanciaMode = 'take';
+        showError('alcanciaError', '');
+        updateAlcanciaUI();
+      });
+
+      document.getElementById('alcanciaForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = getUser();
+        if (!u) return;
+        const amount = parseFloat(document.getElementById('alcanciaAmount').value);
+
+        if (isNaN(amount) || amount <= 0) {
+          showError('alcanciaError', 'INGRESA UN MONTO VÁLIDO.');
+          return;
+        }
+
+        if (alcanciaMode === 'save') {
+          if (amount > u.balance) {
+            showError('alcanciaError', 'NO TIENES SUFICIENTE DISPONIBLE.');
+            return;
+          }
+          u.balance = Number((u.balance - amount).toFixed(2));
+          u.alcancia = Number((u.alcancia + amount).toFixed(2));
+          addTransaction(u, 'ABONO A ALCANCÍA · ' + u.goalName, amount, 'out');
+          showToast('ABONASTE ' + fmtMoney(amount));
+        } else {
+          if (amount > u.alcancia) {
+            showError('alcanciaError', 'NO TIENES TANTO EN ALCANCÍA.');
+            return;
+          }
+          u.alcancia = Number((u.alcancia - amount).toFixed(2));
+          u.balance = Number((u.balance + amount).toFixed(2));
+          addTransaction(u, 'RETIRO DE ALCANCÍA · ' + u.goalName, amount, 'in');
+          showToast('RETIRASTE ' + fmtMoney(amount));
+        }
+        closeModal('modalAlcancia');
+      });
+
+      document.getElementById('goalEditForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = getUser();
+        if (!u) return;
+        u.goalName = (document.getElementById('goalNameInput').value.trim() || 'MI META').toUpperCase();
+        u.goalTarget = Math.max(10, Number(parseFloat(document.getElementById('goalTargetInput').value).toFixed(2)) || 300);
+        saveDB(db);
+        updateAlcanciaUI();
+        showToast('META ACTUALIZADA');
+      });
+    });
+  </script>
+</body>
+</html>
